@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뉴데이트레이딩컴퍼니</title>
+<meta name="description" content="의류봉제공장, 데님공장, 니트(스웨터)공장을 운영하는 OEM·ODM 전문기업 ㈜뉴데이트레이딩컴퍼니">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE: 대형 위탁생산 기업처럼 차분하고 단정하게, 회사가 제공한 숫자로만 신뢰를 준다
+   IDEA: 원단 스와치 북. 봉제(우븐)·니트·데님 세 원단이 세 공장을 대표한다
+   PICTURE: 첫 화면 아래 폭 전체를 채우는 세 장의 원단 스와치
+   COLOUR and TYPE: 데님 인디고 주색, 흰 바탕 보조, 셀비지의 붉은 실 포인트. Noto Sans KR 900/700/400
+   LAYOUT: 인디고 첫 화면(제목·핵심 숫자·스와치) → 생산 흐름 → 공장 소개 → 강점 → 거래 국가 → 문의 → 푸터 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1322);--alt:light-dark(#f2f4f9,#141a2c);--ink:light-dark(#141a2b,#e7eaf3);
+  --muted:light-dark(#5a6277,#a1a9bf);--line:light-dark(#dde1ea,#262e45);
+  --indigo:#1e2d5a;--on-indigo-2:#c3cbe3;--mark:light-dark(#2a3d75,#6f86d6);
+  --red:light-dark(#c3283a,#ec5a69);--link:light-dark(#2a3d75,#9fb1ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:900;letter-spacing:-.02em}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.in{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
+.band.alt{background:var(--alt)}
+.kick{display:block;color:var(--red);font-weight:700;font-size:15px;margin-bottom:10px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.sec-head p{color:var(--muted);max-width:36em}
+@media(max-width:760px){.sec-head{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap}
+.btn.red{background:var(--red);color:#fff}
+.btn.line{border-color:currentColor}
+.btn:hover{filter:brightness(1.08)}
+
+header{position:sticky;top:0;z-index:20;background:var(--indigo);color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
+.nav{display:flex;align-items:center;gap:28px;min-height:68px;padding:0 max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1.15}
+.logo b{display:block;font-weight:900;font-size:18px;letter-spacing:-.02em}
+.logo small{display:block;font-size:11px;color:var(--on-indigo-2);letter-spacing:.02em}
+.menu{display:flex;gap:26px;margin-left:auto;list-style:none;padding:0;font-size:15px}
+.menu a{text-decoration:none;color:var(--on-indigo-2)}
+.menu a:hover{color:#fff}
+.lang{font-size:13px;font-weight:700;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.lang:hover{background:rgba(255,255,255,.1)}
+@media(max-width:940px){.menu{display:none}.lang{margin-left:auto}}
+@media(max-width:420px){.logo small{display:none}.nav .btn{padding:0 16px}}
+
+.hero{background:var(--indigo);color:#fff;padding:clamp(48px,6vw,88px) max(5vw,16px) 0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 64px;align-items:end}
+.hero h1{font-size:clamp(32px,4.6vw,54px);font-weight:900;letter-spacing:-.03em;line-height:1.14}
+.hero .lead{color:var(--on-indigo-2);font-size:17px;margin-top:20px;max-width:34em}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.22)}
+.figs div{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.figs div:nth-child(odd){padding-right:16px;border-right:1px solid rgba(255,255,255,.22)}
+.figs div:nth-child(even){padding-left:20px}
+.figs b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs b small{font-size:.5em;font-weight:700;margin-left:2px}
+.figs span{color:var(--on-indigo-2);font-size:14px}
+@media(max-width:860px){.hero-top{grid-template-columns:1fr}}
+
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(40px,5vw,64px);transform:translateY(48px)}
+.sw{position:relative;display:block;height:clamp(220px,26vw,320px);border-radius:6px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 20px 40px -18px rgba(5,10,30,.6)}
+.sw svg{position:absolute;inset:0;width:100%;height:100%}
+.sw .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;background:linear-gradient(transparent,rgba(8,12,30,.78))}
+.sw .cap b{display:block;font-size:20px}
+.sw .cap span{font-size:14px;opacity:.88}
+@media (prefers-reduced-motion:no-preference){.sw{transition:transform .25s}.sw:hover{transform:translateY(-6px)}}
+@media(max-width:700px){.swatches{grid-template-columns:1fr}.sw{height:150px}}
+.after-hero{padding-top:calc(48px + clamp(48px,6vw,96px))}
+
+.chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.chain::before{content:"";position:absolute;left:8px;right:8px;top:9px;height:2px;background:var(--line)}
+.chain li{position:relative;padding:34px 14px 0 0}
+.chain li::before{content:"";position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--mark)}
+.chain li:last-child::before{background:var(--red);border-color:var(--red)}
+.chain b{display:block;font-size:17px}
+.chain span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+@media(max-width:900px){.chain{grid-template-columns:1fr;gap:22px}.chain::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto}.chain li{padding:0 0 0 34px}}
+
+.plants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.plant{background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.plant svg{display:block;width:100%;height:120px}
+.plant .body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.plant h3{font-size:22px;font-weight:900}
+.plant p{color:var(--muted)}
+.plant .prod{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.plant .prod span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+@media(max-width:900px){.plants{grid-template-columns:1fr}.plant svg{height:90px}}
+
+.strengths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+.strengths div{border-top:3px solid var(--mark);padding-top:18px}
+.strengths h3{font-size:19px}
+.strengths p{color:var(--muted);margin-top:8px;font-size:15px}
+@media(max-width:900px){.strengths{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.strengths{grid-template-columns:1fr;gap:28px}}
+
+.market{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 64px;align-items:center}
+.market p{color:var(--muted);margin-top:14px}
+.countries{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.countries li{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:22px 18px;text-align:center}
+.countries b{display:block;font-size:22px;font-weight:900}
+.countries span{font-size:13px;color:var(--muted)}
+@media(max-width:860px){.market{grid-template-columns:1fr}}
+@media(max-width:480px){.countries{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.contact{background:var(--indigo);color:#fff}
+.c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px 64px}
+.contact .kick{color:#ff9aa5}
+.contact .desc{color:var(--on-indigo-2);margin-top:14px}
+dl.info{margin:28px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px}
+dl.info dt{color:var(--on-indigo-2);font-size:14px;padding-top:2px}
+dl.info dd{margin:0;font-variant-numeric:tabular-nums}
+dl.info dd a{color:#fff}
+form{background:var(--bg);color:var(--ink);border-radius:8px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form .full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--alt);border:1px solid var(--line);border-radius:6px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.msg{grid-column:1/-1;font-size:14px;padding:12px 14px;border-radius:6px;background:var(--alt);border-left:3px solid var(--red)}
+@media(max-width:860px){.c-grid{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+
+footer{background:light-dark(#141a2b,#090c16);color:#b6bdd0;padding:48px max(5vw,16px) 40px;font-size:14px}
+.f-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:28px}
+footer h4{margin:0 0 10px;color:#fff;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.f-bot{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+@media(max-width:700px){.f-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.f-grid>div:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="twill" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+      <rect width="10" height="10" fill="#213769"/><rect width="10" height="4" fill="#2d4782"/><rect y="4" width="10" height="1" fill="#3b5797" opacity=".6"/>
+    </pattern>
+    <pattern id="knit" width="16" height="14" patternUnits="userSpaceOnUse">
+      <rect width="16" height="14" fill="#8e95a6"/>
+      <path d="M0 0l8 11L16 0" fill="none" stroke="#a9afbd" stroke-width="5"/>
+      <path d="M0 0l8 11L16 0" fill="none" stroke="#7c8396" stroke-width="1"/>
+    </pattern>
+    <pattern id="oxford" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#c9d7ec"/><rect width="3" height="3" fill="#e9eff8"/><rect x="3" y="3" width="3" height="3" fill="#b4c6e2"/>
+    </pattern>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header>
+  <nav class="nav" aria-label="주 메뉴">
+    <a class="logo" href="#top">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="4" fill="#fff"/><rect x="5" y="5" width="20" height="20" fill="url(#twill)"/><rect x="21" y="5" width="4" height="20" fill="#c3283a"/></svg>
+      <span><b>뉴데이트레이딩</b><small>NEWDAY TRADING COMPANY</small></span>
+    </a>
+    <ul class="menu">
+      <li><a href="#chain">생산 흐름</a></li>
+      <li><a href="#plants">생산시설</a></li>
+      <li><a href="#strengths">강점</a></li>
+      <li><a href="#market">거래 국가</a></li>
+      <li><a href="#contact">오시는 길</a></li>
+    </ul>
+    <a class="lang" href="en.html" lang="en" hreflang="en">English</a>
+    <a class="btn red" href="#contact">생산 문의</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="in">
+      <div class="hero-top">
+        <div>
+          <h1>봉제, 데님, 니트까지<br>세 공장에서 직접 만듭니다</h1>
+          <p class="lead">㈜뉴데이트레이딩컴퍼니는 의류봉제공장, 데님공장, 니트(스웨터)공장을 운영하는 OEM·ODM 전문기업입니다. 빠른 샘플과 합리적인 생산가격으로 소량부터 대량까지 생산합니다.</p>
+          <div class="acts">
+            <a class="btn red" href="#contact">견적 문의하기</a>
+            <a class="btn line" href="#plants">생산시설 보기</a>
+          </div>
+        </div>
+        <div class="figs">
+          <div><b>2009</b><span>설립</span></div>
+          <div><b>30<small>만 장</small></b><span>월 생산능력</span></div>
+          <div><b>200<small>명</small></b><span>생산 인력</span></div>
+          <div><b>10<small>여 곳</small></b><span>거래 브랜드</span></div>
+        </div>
+      </div>
+
+      <div class="swatches">
+        <a class="sw" href="#plants">
+          <svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#oxford)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg>
+          <div class="cap"><b>의류봉제공장</b><span>우븐·컷앤소 의류 봉제</span></div>
+        </a>
+        <a class="sw" href="#plants">
+          <svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#twill)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg>
+          <span style="position:absolute;top:0;bottom:0;right:0;width:22px;background:#f4f1ea"></span>
+          <span style="position:absolute;top:0;bottom:0;right:9px;width:3px;background:#c3283a"></span>
+          <div class="cap"><b>데님공장</b><span>데님 의류 봉제·가공</span></div>
+        </a>
+        <a class="sw" href="#plants">
+          <svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#knit)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg>
+          <div class="cap"><b>니트(스웨터)공장</b><span>스웨터·니트웨어 생산</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band after-hero" id="chain">
+    <div class="in">
+      <div class="sec-head">
+        <div><span class="kick">생산 흐름</span><h2>샘플부터 출하까지 한 회사가 책임집니다</h2></div>
+        <p>공정마다 업체를 따로 찾을 필요가 없습니다. 샘플 개발부터 양산, 검품, 출하까지 한 담당자와 소통하며 진행합니다.</p>
+      </div>
+      <ol class="chain">
+        <li><b>샘플 개발</b><span>작업지시서·디자인 검토, 패턴, 샘플 제작</span></li>
+        <li><b>원단·부자재</b><span>원단과 부자재 준비, 입고 확인</span></li>
+        <li><b>재단</b><span>사이즈별 재단</span></li>
+        <li><b>봉제·편직</b><span>봉제, 데님, 니트 공장별 생산</span></li>
+        <li><b>마무리·가공</b><span>가공, 다림질, 마무리</span></li>
+        <li><b>검품·출하</b><span>검품 후 포장, 출고</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band alt" id="plants">
+    <div class="in">
+      <div class="sec-head">
+        <div><span class="kick">생산시설</span><h2>품목별 전문 공장</h2></div>
+        <p>의류봉제, 데님, 니트(스웨터) 공장을 함께 운영해, 한 브랜드의 여러 품목을 한곳에서 생산할 수 있습니다.</p>
+      </div>
+      <div class="plants">
+        <article class="plant">
+          <svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#oxford)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg>
+          <div class="body">
+            <h3>의류봉제공장</h3>
+            <p>셔츠, 블라우스, 원피스, 아우터 같은 우븐·컷앤소 의류를 봉제합니다.</p>
+            <div class="prod"><span>우븐</span><span>컷앤소</span></div>
+          </div>
+        </article>
+        <article class="plant">
+          <svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#twill)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg>
+          <div class="body">
+            <h3>데님공장</h3>
+            <p>청바지, 데님 재킷, 스커트 등 데님 의류를 봉제하고 가공합니다.</p>
+            <div class="prod"><span>데님 팬츠</span><span>데님 아우터</span></div>
+          </div>
+        </article>
+        <article class="plant">
+          <svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#knit)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg>
+          <div class="body">
+            <h3>니트(스웨터)공장</h3>
+            <p>스웨터, 가디건 등 니트웨어를 편직부터 마무리까지 생산합니다.</p>
+            <div class="prod"><span>스웨터</span><span>가디건</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="strengths">
+    <div class="in">
+      <div class="sec-head">
+        <div><span class="kick">뉴데이트레이딩의 강점</span><h2>빠르고, 합리적이고, 말이 잘 통하는 공장</h2></div>
+        <p>브랜드가 생산 파트너에게 가장 바라는 네 가지에 집중합니다.</p>
+      </div>
+      <div class="strengths">
+        <div><h3>빠른 샘플과 생산</h3><p>샘플 제작과 양산 일정을 빠르게 진행해 시즌 출시에 맞춥니다.</p></div>
+        <div><h3>합리적인 생산가격</h3><p>직접 운영하는 공장에서 생산해 불필요한 중간 비용을 줄입니다.</p></div>
+        <div><h3>대량·소량 모두 가능</h3><p>신생 브랜드의 소량 오더부터 대량 양산 오더까지 생산합니다.</p></div>
+        <div><h3>원활한 소통</h3><p>담당자가 샘플부터 출하까지 진행 상황을 바로바로 공유합니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="market">
+    <div class="in market">
+      <div>
+        <span class="kick">거래 국가</span>
+        <h2>국내외 브랜드와 거래합니다</h2>
+        <p>중국, 미국, 호주, 한국의 10여 개 브랜드에 의류를 생산·공급하고 있습니다.</p>
+      </div>
+      <ul class="countries">
+        <li><b>한국</b><span>Korea</span></li>
+        <li><b>중국</b><span>China</span></li>
+        <li><b>미국</b><span>USA</span></li>
+        <li><b>호주</b><span>Australia</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <div class="in c-grid">
+      <div>
+        <span class="kick">생산 문의 · 오시는 길</span>
+        <h2>작업지시서나 샘플 사진을 보내주시면 견적을 안내해 드립니다</h2>
+        <p class="desc">품목, 수량, 희망 납기를 알려주시면 생산 일정을 확인해 회신합니다. 공장 방문 상담도 가능합니다.</p>
+        <dl class="info">
+          <dt>주소</dt><dd>경기도 광주시 초월읍 무갑길23번길 41</dd>
+          <dt>대표전화</dt><dd><a href="tel:16009593">1600-9593</a></dd>
+          <dt>이메일</dt><dd><a href="mailto:info@newdaytc.com">info@newdaytc.com</a></dd>
+          <dt>운영시간</dt><dd>평일 10:00 ~ 16:00<br>점심시간 13:00 ~ 14:00</dd>
+        </dl>
+      </div>
+      <form id="quote" novalidate>
+        <label>회사·브랜드명<input id="q-company" autocomplete="organization" placeholder="회사 또는 브랜드 이름"></label>
+        <label>담당자<input id="q-name" autocomplete="name" placeholder="이름"></label>
+        <label>연락처<input id="q-phone" type="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+        <label>품목
+          <select id="q-type"><option>의류 봉제 (우븐·컷앤소)</option><option>데님</option><option>니트(스웨터)</option><option>기타</option></select>
+        </label>
+        <label>원단·혼용률<input id="q-mat" placeholder="예: 면 100%"></label>
+        <label>예상 수량<input id="q-qty" inputmode="numeric" placeholder="예: 1,000장"></label>
+        <label class="full">희망 납기<input id="q-due" placeholder="예: 2027년 2월 말"></label>
+        <label class="full">요청 사항<textarea id="q-msg" placeholder="사이즈 구성, 색상, 부자재 등을 적어주세요."></textarea></label>
+        <div class="full" style="display:flex;justify-content:flex-end"><button class="btn red" type="submit">메일로 문의하기</button></div>
+        <p class="msg" id="q-out" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <div class="f-grid">
+      <div>
+        <h4>㈜뉴데이트레이딩컴퍼니</h4>
+        <p>대표 김성진 · 사업자등록번호 419-86-01283<br>경기도 광주시 초월읍 무갑길23번길 41<br>대표전화 1600-9593 · info@newdaytc.com</p>
+      </div>
+      <div><h4>생산</h4><ul><li><a href="#plants">의류봉제공장</a></li><li><a href="#plants">데님공장</a></li><li><a href="#plants">니트(스웨터)공장</a></li></ul></div>
+      <div><h4>고객</h4><ul><li><a href="#strengths">강점</a></li><li><a href="#contact">생산 문의</a></li><li><a href="#contact">오시는 길</a></li></ul></div>
+    </div>
+    <div class="f-bot">© 2026 NewdayTradingCompany. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+{
+  const f = document.getElementById('quote');
+  const v = id => document.getElementById(id).value.trim();
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const out = document.getElementById('q-out');
+    out.hidden = false;
+    if (!v('q-company') || !v('q-name')) { out.textContent = '회사·브랜드명과 담당자 이름을 입력해 주세요.'; return; }
+    const body = [
+      '회사·브랜드명: ' + v('q-company'), '담당자: ' + v('q-name'), '연락처: ' + v('q-phone'),
+      '품목: ' + v('q-type'), '원단·혼용률: ' + v('q-mat'), '예상 수량: ' + v('q-qty'),
+      '희망 납기: ' + v('q-due'), '', '요청 사항:', v('q-msg')
+    ].join('\n');
+    const href = 'mailto:info@newdaytc.com?subject=' + encodeURIComponent('[생산 문의] ' + v('q-company')) + '&body=' + encodeURIComponent(body);
+    out.textContent = '메일 프로그램이 열리면 내용을 확인하고 보내 주세요. 열리지 않으면 info@newdaytc.com 으로 직접 보내 주세요.';
+    location.href = href;
+  });
+}
+</script>
+</body>
+</html>

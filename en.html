@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newday Trading Company</title>
+<meta name="description" content="Newday Trading Company is a Korean OEM/ODM apparel manufacturer with garment sewing, denim and knit (sweater) factories.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE: 대형 위탁생산 기업처럼 차분하고 단정하게, 회사가 제공한 숫자로만 신뢰를 준다
+   IDEA: 원단 스와치 북. 봉제(우븐)·니트·데님 세 원단이 세 공장을 대표한다
+   PICTURE: 첫 화면 아래 폭 전체를 채우는 세 장의 원단 스와치
+   COLOUR and TYPE: 데님 인디고 주색, 흰 바탕 보조, 셀비지의 붉은 실 포인트. Noto Sans KR 900/700/400
+   LAYOUT: 인디고 첫 화면(제목·핵심 숫자·스와치) → 생산 흐름 → 공장 소개 → 강점 → 거래 국가 → 문의 → 푸터 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1322);--alt:light-dark(#f2f4f9,#141a2c);--ink:light-dark(#141a2b,#e7eaf3);
+  --muted:light-dark(#5a6277,#a1a9bf);--line:light-dark(#dde1ea,#262e45);
+  --indigo:#1e2d5a;--on-indigo-2:#c3cbe3;--mark:light-dark(#2a3d75,#6f86d6);
+  --red:light-dark(#c3283a,#ec5a69);--link:light-dark(#2a3d75,#9fb1ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:normal;overflow-wrap:break-word}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:900;letter-spacing:-.02em}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.in{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
+.band.alt{background:var(--alt)}
+.kick{display:block;color:var(--red);font-weight:700;font-size:15px;margin-bottom:10px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.sec-head p{color:var(--muted);max-width:36em}
+@media(max-width:760px){.sec-head{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap}
+.btn.red{background:var(--red);color:#fff}
+.btn.line{border-color:currentColor}
+.btn:hover{filter:brightness(1.08)}
+
+header{position:sticky;top:0;z-index:20;background:var(--indigo);color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
+.nav{display:flex;align-items:center;gap:28px;min-height:68px;padding:0 max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1.15}
+.logo b{display:block;font-weight:900;font-size:18px;letter-spacing:-.02em}
+.logo small{display:block;font-size:11px;color:var(--on-indigo-2);letter-spacing:.02em}
+.menu{display:flex;gap:26px;margin-left:auto;list-style:none;padding:0;font-size:15px}
+.menu a{text-decoration:none;color:var(--on-indigo-2)}
+.menu a:hover{color:#fff}
+.lang{font-size:13px;font-weight:700;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.lang:hover{background:rgba(255,255,255,.1)}
+@media(max-width:940px){.menu{display:none}.lang{margin-left:auto}}
+@media(max-width:420px){.logo small{display:none}.nav .btn{padding:0 16px}}
+
+.hero{background:var(--indigo);color:#fff;padding:clamp(48px,6vw,88px) max(5vw,16px) 0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 64px;align-items:end}
+.hero h1{font-size:clamp(32px,4.6vw,54px);font-weight:900;letter-spacing:-.03em;line-height:1.14}
+.hero .lead{color:var(--on-indigo-2);font-size:17px;margin-top:20px;max-width:34em}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.22)}
+.figs div{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.figs div:nth-child(odd){padding-right:16px;border-right:1px solid rgba(255,255,255,.22)}
+.figs div:nth-child(even){padding-left:20px}
+.figs b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs b small{font-size:.5em;font-weight:700;margin-left:2px}
+.figs span{color:var(--on-indigo-2);font-size:14px}
+@media(max-width:860px){.hero-top{grid-template-columns:1fr}}
+
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(40px,5vw,64px);transform:translateY(48px)}
+.sw{position:relative;display:block;height:clamp(220px,26vw,320px);border-radius:6px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 20px 40px -18px rgba(5,10,30,.6)}
+.sw svg{position:absolute;inset:0;width:100%;height:100%}
+.sw .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;background:linear-gradient(transparent,rgba(8,12,30,.78))}
+.sw .cap b{display:block;font-size:20px}
+.sw .cap span{font-size:14px;opacity:.88}
+@media (prefers-reduced-motion:no-preference){.sw{transition:transform .25s}.sw:hover{transform:translateY(-6px)}}
+@media(max-width:700px){.swatches{grid-template-columns:1fr}.sw{height:150px}}
+.after-hero{padding-top:calc(48px + clamp(48px,6vw,96px))}
+
+.chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.chain::before{content:"";position:absolute;left:8px;right:8px;top:9px;height:2px;background:var(--line)}
+.chain li{position:relative;padding:34px 14px 0 0}
+.chain li::before{content:"";position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--mark)}
+.chain li:last-child::before{background:var(--red);border-color:var(--red)}
+.chain b{display:block;font-size:17px}
+.chain span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+@media(max-width:900px){.chain{grid-template-columns:1fr;gap:22px}.chain::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto}.chain li{padding:0 0 0 34px}}
+
+.plants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.plant{background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.plant svg{display:block;width:100%;height:120px}
+.plant .body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.plant h3{font-size:22px;font-weight:900}
+.plant p{color:var(--muted)}
+.plant .prod{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.plant .prod span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+@media(max-width:900px){.plants{grid-template-columns:1fr}.plant svg{height:90px}}
+
+.strengths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+.strengths div{border-top:3px solid var(--mark);padding-top:18px}
+.strengths h3{font-size:19px}
+.strengths p{color:var(--muted);margin-top:8px;font-size:15px}
+@media(max-width:900px){.strengths{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.strengths{grid-template-columns:1fr;gap:28px}}
+
+.market{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 64px;align-items:center}
+.market p{color:var(--muted);margin-top:14px}
+.countries{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.countries li{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:22px 18px;text-align:center}
+.countries b{display:block;font-size:22px;font-weight:900}
+.countries span{font-size:13px;color:var(--muted)}
+@media(max-width:860px){.market{grid-template-columns:1fr}}
+@media(max-width:480px){.countries{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.contact{background:var(--indigo);color:#fff}
+.c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px 64px}
+.contact .kick{color:#ff9aa5}
+.contact .desc{color:var(--on-indigo-2);margin-top:14px}
+dl.info{margin:28px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px}
+dl.info dt{color:var(--on-indigo-2);font-size:14px;padding-top:2px}
+dl.info dd{margin:0;font-variant-numeric:tabular-nums}
+dl.info dd a{color:#fff}
+form{background:var(--bg);color:var(--ink);border-radius:8px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form .full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--alt);border:1px solid var(--line);border-radius:6px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.msg{grid-column:1/-1;font-size:14px;padding:12px 14px;border-radius:6px;background:var(--alt);border-left:3px solid var(--red)}
+@media(max-width:860px){.c-grid{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+
+footer{background:light-dark(#141a2b,#090c16);color:#b6bdd0;padding:48px max(5vw,16px) 40px;font-size:14px}
+.f-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:28px}
+footer h4{margin:0 0 10px;color:#fff;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.f-bot{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+@media(max-width:700px){.f-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.f-grid>div:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="twill" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+      <rect width="10" height="10" fill="#213769"/><rect width="10" height="4" fill="#2d4782"/><rect y="4" width="10" height="1" fill="#3b5797" opacity=".6"/>
+    </pattern>
+    <pattern id="knit" width="16" height="14" patternUnits="userSpaceOnUse">
+      <rect width="16" height="14" fill="#8e95a6"/>
+      <path d="M0 0l8 11L16 0" fill="none" stroke="#a9afbd" stroke-width="5"/>
+      <path d="M0 0l8 11L16 0" fill="none" stroke="#7c8396" stroke-width="1"/>
+    </pattern>
+    <pattern id="oxford" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#c9d7ec"/><rect width="3" height="3" fill="#e9eff8"/><rect x="3" y="3" width="3" height="3" fill="#b4c6e2"/>
+    </pattern>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header>
+  <nav class="nav" aria-label="Main menu">
+    <a class="logo" href="#top">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="4" fill="#fff"/><rect x="5" y="5" width="20" height="20" fill="url(#twill)"/><rect x="21" y="5" width="4" height="20" fill="#c3283a"/></svg>
+      <span><b>Newday Trading</b><small>APPAREL OEM · ODM</small></span>
+    </a>
+    <ul class="menu">
+      <li><a href="#chain">Process</a></li>
+      <li><a href="#plants">Factories</a></li>
+      <li><a href="#strengths">Strengths</a></li>
+      <li><a href="#market">Markets</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="lang" href="index.html" lang="ko" hreflang="ko">한국어</a>
+    <a class="btn red" href="#contact">Get a quote</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="in">
+      <div class="hero-top">
+        <div>
+          <h1>Sewing, denim and knitwear, made in our own three factories</h1>
+          <p class="lead">Newday Trading Company is an OEM/ODM apparel manufacturer running a garment sewing factory, a denim factory and a knit (sweater) factory in Korea. We offer fast sampling and competitive pricing, for small runs and bulk orders alike.</p>
+          <div class="acts">
+            <a class="btn red" href="#contact">Request a quote</a>
+            <a class="btn line" href="#plants">See our factories</a>
+          </div>
+        </div>
+        <div class="figs">
+          <div><b>2009</b><span>Founded</span></div>
+          <div><b>300K<small> pcs</small></b><span>Monthly capacity</span></div>
+          <div><b>200</b><span>Production staff</span></div>
+          <div><b>10+</b><span>Brand partners</span></div>
+        </div>
+      </div>
+
+      <div class="swatches">
+        <a class="sw" href="#plants">
+          <svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#oxford)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg>
+          <div class="cap"><b>Garment sewing factory</b><span>Woven and cut-and-sew apparel</span></div>
+        </a>
+        <a class="sw" href="#plants">
+          <svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#twill)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg>
+          <span style="position:absolute;top:0;bottom:0;right:0;width:22px;background:#f4f1ea"></span>
+          <span style="position:absolute;top:0;bottom:0;right:9px;width:3px;background:#c3283a"></span>
+          <div class="cap"><b>Denim factory</b><span>Denim sewing and finishing</span></div>
+        </a>
+        <a class="sw" href="#plants">
+          <svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#knit)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg>
+          <div class="cap"><b>Knit (sweater) factory</b><span>Sweaters and knitwear</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band after-hero" id="chain">
+    <div class="in">
+      <div class="sec-head">
+        <div><span class="kick">Production process</span><h2>One partner from sample to shipment</h2></div>
+        <p>You don't need a separate vendor for each step. One contact person manages your order from sample development through production, inspection and shipping.</p>
+      </div>
+      <ol class="chain">
+        <li><b>Sampling</b><span>Tech pack review, pattern making and samples</span></li>
+        <li><b>Fabric and trims</b><span>Sourcing and incoming checks</span></li>
+        <li><b>Cutting</b><span>Cutting by size</span></li>
+        <li><b>Sewing and knitting</b><span>Production in our sewing, denim and knit factories</span></li>
+        <li><b>Finishing</b><span>Processing, pressing and final touches</span></li>
+        <li><b>Inspection and shipping</b><span>Quality inspection, packing and dispatch</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band alt" id="plants">
+    <div class="in">
+      <div class="sec-head">
+        <div><span class="kick">Our factories</span><h2>A dedicated factory for each product type</h2></div>
+        <p>With sewing, denim and knit factories under one company, a brand can produce several product categories with a single partner.</p>
+      </div>
+      <div class="plants">
+        <article class="plant">
+          <svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#oxford)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg>
+          <div class="body">
+            <h3>Garment sewing factory</h3>
+            <p>Woven and cut-and-sew apparel such as shirts, blouses, dresses and outerwear.</p>
+            <div class="prod"><span>Woven</span><span>Cut and sew</span></div>
+          </div>
+        </article>
+        <article class="plant">
+          <svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#twill)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg>
+          <div class="body">
+            <h3>Denim factory</h3>
+            <p>Sewing and finishing of denim apparel such as jeans, denim jackets and skirts.</p>
+            <div class="prod"><span>Denim pants</span><span>Denim outerwear</span></div>
+          </div>
+        </article>
+        <article class="plant">
+          <svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#knit)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg>
+          <div class="body">
+            <h3>Knit (sweater) factory</h3>
+            <p>Sweaters, cardigans and other knitwear, from knitting to finishing.</p>
+            <div class="prod"><span>Sweaters</span><span>Cardigans</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="strengths">
+    <div class="in">
+      <div class="sec-head">
+        <div><span class="kick">Why Newday</span><h2>Fast, fairly priced and easy to work with</h2></div>
+        <p>We focus on the four things brands need most from a manufacturing partner.</p>
+      </div>
+      <div class="strengths">
+        <div><h3>Fast sampling and production</h3><p>We move quickly on samples and bulk production so your products launch on time.</p></div>
+        <div><h3>Competitive pricing</h3><p>Production runs in factories we operate ourselves, which keeps extra costs out of your price.</p></div>
+        <div><h3>Small and large orders</h3><p>From small first orders for new brands to bulk production runs.</p></div>
+        <div><h3>Clear communication</h3><p>Your contact person shares progress at every stage, from sample to shipment.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="market">
+    <div class="in market">
+      <div>
+        <span class="kick">Markets</span>
+        <h2>Working with brands in Korea and abroad</h2>
+        <p>We manufacture and supply apparel for more than 10 brands in Korea, China, the USA and Australia.</p>
+      </div>
+      <ul class="countries">
+        <li><b>Korea</b><span>Republic of Korea</span></li>
+        <li><b>China</b><span>People's Republic of China</span></li>
+        <li><b>USA</b><span>United States</span></li>
+        <li><b>Australia</b><span>Commonwealth of Australia</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <div class="in c-grid">
+      <div>
+        <span class="kick">Contact · Location</span>
+        <h2>Send us your tech pack or sample photos for a quote</h2>
+        <p class="desc">Tell us the product, quantity and target delivery date, and we will check our production schedule and reply. Factory visits are welcome.</p>
+        <dl class="info">
+          <dt>Address</dt><dd>41, Mugap-gil 23beon-gil, Chowol-eup, Gwangju-si, Gyeonggi-do, Republic of Korea</dd>
+          <dt>Email</dt><dd><a href="mailto:info@newdaytc.com">info@newdaytc.com</a></dd>
+          <dt>Phone</dt><dd>1600-9593 (calls from within Korea)<br>Overseas customers, please contact us by email.</dd>
+          <dt>Hours</dt><dd>Mon–Fri 10:00–16:00 KST<br>Lunch break 13:00–14:00</dd>
+        </dl>
+      </div>
+      <form id="quote" novalidate>
+        <label>Company or brand<input id="q-company" autocomplete="organization" placeholder="Company or brand name"></label>
+        <label>Contact name<input id="q-name" autocomplete="name" placeholder="Your name"></label>
+        <label>Email or phone<input id="q-phone" autocomplete="email" placeholder="you@company.com"></label>
+        <label>Product type
+          <select id="q-type"><option>Woven / cut-and-sew</option><option>Denim</option><option>Knit (sweater)</option><option>Other</option></select>
+        </label>
+        <label>Fabric and composition<input id="q-mat" placeholder="e.g. 100% cotton"></label>
+        <label>Estimated quantity<input id="q-qty" inputmode="numeric" placeholder="e.g. 1,000 pcs"></label>
+        <label class="full">Target delivery date<input id="q-due" placeholder="e.g. end of February 2027"></label>
+        <label class="full">Details<textarea id="q-msg" placeholder="Size range, colors, trims and other requirements"></textarea></label>
+        <div class="full" style="display:flex;justify-content:flex-end"><button class="btn red" type="submit">Send by email</button></div>
+        <p class="msg" id="q-out" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <div class="f-grid">
+      <div>
+        <h4>Newday Trading Company Co., Ltd.</h4>
+        <p>CEO Kim Sungjin · Business Registration No. 419-86-01283<br>41, Mugap-gil 23beon-gil, Chowol-eup, Gwangju-si, Gyeonggi-do, Republic of Korea<br>info@newdaytc.com</p>
+      </div>
+      <div><h4>Factories</h4><ul><li><a href="#plants">Garment sewing</a></li><li><a href="#plants">Denim</a></li><li><a href="#plants">Knit (sweater)</a></li></ul></div>
+      <div><h4>Customers</h4><ul><li><a href="#strengths">Why Newday</a></li><li><a href="#contact">Get a quote</a></li><li><a href="index.html" lang="ko">한국어</a></li></ul></div>
+    </div>
+    <div class="f-bot">© 2026 Newday Trading Company. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+{
+  const f = document.getElementById('quote');
+  const v = id => document.getElementById(id).value.trim();
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const out = document.getElementById('q-out');
+    out.hidden = false;
+    if (!v('q-company') || !v('q-name')) { out.textContent = 'Please enter your company or brand and your name.'; return; }
+    const body = [
+      'Company or brand: ' + v('q-company'), 'Contact name: ' + v('q-name'), 'Email or phone: ' + v('q-phone'),
+      'Product type: ' + v('q-type'), 'Fabric and composition: ' + v('q-mat'), 'Estimated quantity: ' + v('q-qty'),
+      'Target delivery date: ' + v('q-due'), '', 'Details:', v('q-msg')
+    ].join('\n');
+    const href = 'mailto:info@newdaytc.com?subject=' + encodeURIComponent('[Production inquiry] ' + v('q-company')) + '&body=' + encodeURIComponent(body);
+    out.textContent = 'Your email app should open with this inquiry. If it does not, please email info@newdaytc.com directly.';
+    location.href = href;
+  });
+}
+</script>
+</body>
+</html>
