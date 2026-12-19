@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Newday Trading Company — Apparel OEM / ODM</title>
+<meta name="robots" content="noindex">
+<title>[Draft] Newday Trading Company — Apparel OEM / ODM</title>
 <meta name="description" content="Newday Trading Company is an OEM/ODM apparel manufacturer running garment sewing, denim and knit (sweater) factories in Korea.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%231c1c1a%22/%3E%3Ctext x=%2232%22 y=%2247%22 text-anchor=%22middle%22 font-family=%22Georgia,serif%22 font-size=%2244%22 fill=%22%23e4e0d8%22%3EN%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -177,6 +178,57 @@ footer a:hover{color:var(--paper)}
 .chk em{font-family:var(--serif);font-style:normal;font-variation-settings:"opsz" 18;color:#b9b4ab;min-width:24px}
 .maps{display:flex;gap:20px;margin-top:18px;font-size:14px}
 .maps a{color:var(--paper)}
+.ribbon{background:var(--ink);color:var(--bg);text-align:center;font-size:12.5px;padding:8px 16px;letter-spacing:.02em}
+.ex{display:inline-block;margin-left:10px;font-size:10.5px;letter-spacing:.12em;border:1px solid currentColor;padding:1px 7px;border-radius:99px;vertical-align:middle;opacity:.7}
+.clients{padding:clamp(48px,6vw,88px) 0;border-bottom:1px solid var(--line)}
+.clients .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:32px}
+.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.logos div{height:110px;display:grid;place-items:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:#5a564f;text-align:center;line-height:1.05}
+@media(max-width:700px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.spec{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+.spec dt{color:var(--muted)}.spec dd{margin:0;font-weight:600;text-align:right}
+.lead-t{width:100%;border-collapse:collapse;border-top:1px solid var(--ink)}
+.lead-t th,.lead-t td{text-align:left;padding:20px 12px 20px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+.lead-t th{font-weight:600;font-size:16px;width:28%}
+.lead-t td.big{font-family:var(--serif);font-variation-settings:"opsz" 18;font-size:clamp(26px,2.6vw,36px);white-space:nowrap}
+.lead-t td{color:var(--muted)}
+.table-wrap{overflow-x:auto}
+.quality{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 72px}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.badge{border:1px solid var(--ink);padding:22px;display:flex;gap:16px;align-items:center;background:var(--bg)}
+.badge svg{width:52px;height:52px;flex-shrink:0}
+.badge b{display:block;font-size:15px}.badge span{font-size:13px;color:var(--muted)}
+.qc{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.qc li{display:grid;grid-template-columns:64px 1fr auto;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.qc em{font-family:var(--serif);font-style:normal;font-size:22px;font-variation-settings:"opsz" 18}
+.qc b{font-weight:600}.qc p{color:var(--muted);font-size:14px;margin-top:4px}.qc span{font-size:13px;color:var(--muted)}
+@media(max-width:860px){.quality{grid-template-columns:1fr}}
+@media(max-width:520px){.badges{grid-template-columns:1fr}}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(160px,17vw,240px);gap:12px}
+.gallery figure{margin:0;position:relative;background:var(--paper);display:grid;place-items:center;overflow:hidden}
+.gallery figure.w2{grid-column:span 2}.gallery figure.h2{grid-row:span 2}
+.gallery figure.dark{background:#2a2925;color:#e4e0d8}
+.gallery figure.denim{background:#243a6a;color:#e4e0d8}
+.gallery svg{width:58%;max-height:70%;color:inherit}
+.gallery figcaption{position:absolute;left:14px;bottom:12px}
+.gallery .dark figcaption,.gallery .denim figcaption{color:#cfcac0}
+@media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery figure.w2{grid-column:span 2}}
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,36px)}
+.voices blockquote{margin:0;border-top:1px solid var(--ink);padding-top:24px;display:flex;flex-direction:column;gap:22px}
+.voices q{font-size:clamp(17px,1.5vw,20px);line-height:1.6;quotes:"\201C" "\201D"}
+.voices q::before{content:open-quote;font-family:var(--serif);font-size:56px;line-height:0;vertical-align:-.45em;margin-right:4px}
+.voices q::after{content:""}
+.voices cite{font-style:normal;font-size:14px;color:var(--muted)}
+.voices cite b{display:block;color:var(--ink);font-weight:600}
+@media(max-width:860px){.voices{grid-template-columns:1fr}}
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,36px)}
+.news a{text-decoration:none;display:block}
+.news .thumb{aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
+.news .thumb svg{width:100%;height:100%}
+.news time{display:block;margin-top:16px}
+.news h3{font-size:18px;font-weight:600;margin-top:6px;line-height:1.45}
+.news a:hover h3{text-decoration:underline}
+@media(max-width:860px){.news{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -206,6 +258,7 @@ footer a:hover{color:var(--paper)}
   </defs>
 </svg>
 
+<div class="ribbon">Design draft · Clients, certifications, equipment figures, testimonials and news are placeholders and will be replaced</div>
 <header>
   <nav class="wrap nav caps" aria-label="Main menu">
     <ul>
@@ -246,6 +299,13 @@ footer a:hover{color:var(--paper)}
     </div>
   </section>
 
+  <section class="clients">
+    <div class="wrap">
+      <div class="top"><div class="caps">Trusted by<span class="ex">Sample</span></div><div class="caps">KR · CN · US · AU</div></div>
+      <div class="logos"><div style="font-family:var(--serif);font-size:24px;letter-spacing:.14em">MAISON<br>LUNE</div><div style="font-weight:800;font-size:26px;letter-spacing:-.05em">northfield</div><div style="font-size:18px;letter-spacing:.32em;font-weight:500">ARC &amp; CO.</div><div style="font-family:var(--serif);font-style:italic;font-size:32px">Halden</div><div style="font-weight:700;font-size:17px;letter-spacing:.08em">SEOUL<br>DENIM LAB</div><div style="font-size:22px;font-weight:300;letter-spacing:.04em">o/s studio</div><div style="font-weight:900;font-size:30px;letter-spacing:.18em">KOAST</div><div style="font-family:var(--serif);font-size:26px;letter-spacing:.02em">Blue Wren</div></div>
+    </div>
+  </section>
+
   <section class="manifesto" aria-labelledby="man-h">
     <div class="wrap">
       <div class="caps tr">Our approach</div>
@@ -265,18 +325,21 @@ footer a:hover{color:var(--paper)}
           <div class="t"><em>01</em><h3>Garment sewing factory</h3></div>
           <p>Woven and cut-and-sew apparel such as shirts, blouses, dresses and outerwear.</p>
           <div class="caps tr">Woven · Cut &amp; sew</div>
+          <dl class="spec"><dt>Lines</dt><dd>8</dd><dt>Sewing machines</dt><dd>160</dd><dt>Monthly output</dt><dd>120,000 pcs</dd><dt>MOQ</dt><dd>300 pcs / style</dd></dl>
         </article>
         <article class="plant">
           <figure><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#twill)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg></figure>
           <div class="t"><em>02</em><h3>Denim factory</h3></div>
           <p>Sewing and finishing of denim apparel such as jeans, denim jackets and skirts.</p>
           <div class="caps tr">Denim pants · Outerwear</div>
+          <dl class="spec"><dt>Lines</dt><dd>5</dd><dt>Washing</dt><dd>Stone · Enzyme · Laser</dd><dt>Monthly output</dt><dd>100,000 pcs</dd><dt>MOQ</dt><dd>500 pcs / style</dd></dl>
         </article>
         <article class="plant">
           <figure><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#knit)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg></figure>
           <div class="t"><em>03</em><h3>Knit (sweater) factory</h3></div>
           <p>Sweaters, cardigans and other knitwear, from knitting to finishing.</p>
           <div class="caps tr">Sweaters · Cardigans</div>
+          <dl class="spec"><dt>Knitting machines</dt><dd>48 (Shima Seiki · Stoll)</dd><dt>Gauge</dt><dd>3G – 12G</dd><dt>Monthly output</dt><dd>80,000 pcs</dd><dt>MOQ</dt><dd>200 pcs / style</dd></dl>
         </article>
       </div>
     </div>
@@ -318,6 +381,62 @@ footer a:hover{color:var(--paper)}
     </div>
   </section>
 
+  <section class="sec" id="leadtime">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="no caps">Lead time<span class="ex">Sample</span></div><h2>From first inquiry to shipping,<br>we commit to the schedule first</h2></div>
+        <p>Timing depends on product and quantity. These are typical figures.</p>
+      </div>
+      <div class="table-wrap"><table class="lead-t">
+        <tr><th>Quote reply</th><td class="big">24 hrs</td><td>Business days, after we receive your tech pack</td></tr>
+        <tr><th>First sample</th><td class="big">7–10 days</td><td>Including pattern making and fabric check</td></tr>
+        <tr><th>Revised sample</th><td class="big">5–7 days</td><td>Remade with your feedback</td></tr>
+        <tr><th>Bulk production</th><td class="big">4–6 weeks</td><td>After sample approval and fabric arrival</td></tr>
+        <tr><th>Reorder</th><td class="big">3–4 weeks</td><td>Same patterns and specs as before</td></tr>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="sec paper" id="quality">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="no caps">Quality<span class="ex">Sample</span></div><h2>Inspected three times,<br>shipped once</h2></div>
+        <p>We inspect during sewing, after finishing and before shipping, and share the results in a report.</p>
+      </div>
+      <div class="quality">
+        <div class="badges">
+          <div class="badge"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="26" cy="26" r="18" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 2"/><text x="26" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="currentColor">ISO</text></svg><div><b>ISO 9001</b><span>Quality management system</span></div></div>
+          <div class="badge"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="26" cy="26" r="18" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 2"/><text x="26" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="currentColor">OEKO</text></svg><div><b>OEKO-TEX® 100</b><span>Certified safe fabrics</span></div></div>
+          <div class="badge"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="26" cy="26" r="18" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 2"/><text x="26" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="currentColor">BSCI</text></svg><div><b>amfori BSCI</b><span>Social compliance audit</span></div></div>
+          <div class="badge"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="26" cy="26" r="18" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 2"/><text x="26" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="currentColor">AQL</text></svg><div><b>AQL 2.5</b><span>Final inspection standard</span></div></div>
+        </div>
+        <ol class="qc">
+          <li><em>01</em><div><b>Inline inspection</b><p>Measurements and stitching checked on each line during sewing.</p></div><span>During sewing</span></li>
+          <li><em>02</em><div><b>Finished goods check</b><p>Every piece checked for appearance, size and trims.</p></div><span>After finishing</span></li>
+          <li><em>03</em><div><b>Final inspection</b><p>AQL sampling and a final check, followed by a report.</p></div><span>Before shipping</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="inside">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="no caps">Inside the factory<span class="ex">Sample</span></div><h2>See where<br>your clothes are made</h2></div>
+        <p>Real factory photos will go here once they are ready.</p>
+      </div>
+      <div class="gallery">
+        <figure class="w2 h2 dark"><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M18 98H142V108H18Z"/><path d="M30 98V44Q30 30 44 30H118Q132 30 132 44V60H112V50H54V98"/><path d="M118 60V82M114 82H122M118 82V90"/><circle cx="132" cy="48" r="10"/><path d="M60 98V70H100V98"/><path d="M70 30V20H82V30"/></g></svg><figcaption class="caps tr">Sewing line</figcaption></figure>
+        <figure><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M30 30H56M30 100H56M34 30V100M52 30V100"/><path d="M34 44H52M34 54H52M34 64H52M34 74H52M34 84H52"/><path d="M68 40H94M68 100H94M72 40V100M90 40V100"/><path d="M72 52H90M72 62H90M72 72H90M72 82H90"/><path d="M106 22H132M106 100H132M110 22V100M128 22V100"/><path d="M110 36H128M110 46H128M110 56H128M110 66H128M110 76H128M110 86H128"/><path d="M128 60Q150 70 140 104" stroke-dasharray="3 3"/></g></svg><figcaption class="caps tr">Thread room</figcaption></figure>
+        <figure class="denim"><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="28" y="76" width="104" height="18" rx="3"/><rect x="34" y="58" width="96" height="18" rx="3"/><rect x="26" y="40" width="102" height="18" rx="3"/><rect x="32" y="22" width="96" height="18" rx="3"/><path d="M34 85H126M40 67H124M32 49H122M38 31H122" stroke-dasharray="3 3" stroke-width="1.1"/></g></svg><figcaption class="caps tr">Denim</figcaption></figure>
+        <figure><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="62" cy="60" r="34"/><circle cx="62" cy="60" r="12"/><path d="M62 94H142V80H72"/><path d="M80 94V88M88 94V86M96 94V88M104 94V86M112 94V88M120 94V86M128 94V88M136 94V86"/></g></svg><figcaption class="caps tr">Pattern &amp; sample</figcaption></figure>
+        <figure><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M18 56H78V104H18Z"/><path d="M18 56 30 44H90L78 56M90 44V92L78 104"/><path d="M48 56V70"/><path d="M84 66H142V104H84Z"/><path d="M84 66 96 54H154L142 66M154 54V92L142 104"/><path d="M113 66V80"/></g></svg><figcaption class="caps tr">Packing</figcaption></figure>
+        <figure class="w2"><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M14 70H146V82H14Z"/><path d="M22 70V62M30 70V62M38 70V62M46 70V62M54 70V62M62 70V62M70 70V62M78 70V62M86 70V62M94 70V62M102 70V62M110 70V62M118 70V62M126 70V62M134 70V62"/><path d="M56 30H104V56H56Z"/><path d="M64 30V20H96V30M80 56V62"/><path d="M24 82V104M136 82V104M18 104H142"/></g></svg><figcaption class="caps tr">Knitting</figcaption></figure>
+        <figure class="w2 dark"><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="28" y="76" width="104" height="18" rx="3"/><rect x="34" y="58" width="96" height="18" rx="3"/><rect x="26" y="40" width="102" height="18" rx="3"/><rect x="32" y="22" width="96" height="18" rx="3"/><path d="M34 85H126M40 67H124M32 49H122M38 31H122" stroke-dasharray="3 3" stroke-width="1.1"/></g></svg><figcaption class="caps tr">Finishing</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="strengths">
     <div class="wrap">
       <div class="sh">
@@ -333,7 +452,21 @@ footer a:hover{color:var(--paper)}
     </div>
   </section>
 
-  <section class="sec paper" id="market">
+  <section class="sec paper" id="voices">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="no caps">Voices<span class="ex">Sample</span></div><h2>Brands that come back<br>say it best</h2></div>
+        <p>What people at our partner brands tell us.</p>
+      </div>
+      <div class="voices">
+        <blockquote><q>Sample feedback came back within a day, so we kept our season on schedule. The denim wash came out exactly the tone we asked for.</q><cite><b>Australian casualwear brand</b>Production manager</cite></blockquote>
+        <blockquote><q>Small first run, no drama. They walked us through every fabric decision and the knitwear came out exactly to spec.</q><cite><b>US knitwear label</b>Founder</cite></blockquote>
+        <blockquote><q>They took our small first order when we were just starting out. Now we place reorders with them every season.</q><cite><b>Korean womenswear brand</b>CEO</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="market">
     <div class="wrap">
       <div class="sh">
         <div><div class="no caps"><b>05</b>Markets</div><h2>Working with more than<br>10 brands worldwide</h2></div>
@@ -345,6 +478,20 @@ footer a:hover{color:var(--paper)}
         <li><b>USA</b><span class="caps">United States</span></li>
         <li><b>Australia</b><span class="caps">Commonwealth of Australia</span></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="sec paper" id="news">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="no caps">News<span class="ex">Sample</span></div><h2>Latest from<br>Newday</h2></div>
+        <p>Updates on equipment, certifications and factory visits.</p>
+      </div>
+      <div class="news">
+        <a href="#news"><div class="thumb" style="background:#9b968c"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#knit)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg></div><time class="caps">Nov 2026</time><h3>Knit factory adds 12 knitting machines, reaching 80,000 pcs a month</h3></a>
+        <a href="#news"><div class="thumb" style="background:#243a6a"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#twill)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg></div><time class="caps">Sep 2026</time><h3>Denim factory installs laser washing for lower-impact finishing</h3></a>
+        <a href="#news"><div class="thumb" style="background:#d3d6dc"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#oxford)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg></div><time class="caps">Jun 2026</time><h3>Buyers from Australia and the US visit to plan 2027 S/S production</h3></a>
+      </div>
     </div>
   </section>
 
