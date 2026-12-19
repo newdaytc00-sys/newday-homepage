@@ -411,12 +411,14 @@ ${form}
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
       out.textContent = L.ok; f.reset();
     } catch (err) {
+      const why = err.name === 'AbortError' ? 'timeout' : String(err.message || err);
+      if (/activat/i.test(why)) { out.textContent = L.activate; return; }
       const body = ids.map((id, i) => L.f[i] + ': ' + v(id)).join('\n');
       out.innerHTML = '';
       const a = document.createElement('a');
       a.href = 'mailto:info@newdaytc.com?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
       a.textContent = 'info@newdaytc.com';
-      out.append(L.fail + ' ', a);
+      out.append(L.fail + ' ', a, ' (' + why + ')');
     } finally { btn.disabled = false; }
   });
 }
@@ -557,7 +559,7 @@ ko = dict(
     f_info=f'대표 김성진 · 사업자등록번호 419-86-01283<br>{ADDR_KO}<br>대표전화 1600-9593 · info@newdaytc.com',
     f_h1='생산', f_l1=links([('#plants', '의류봉제공장'), ('#plants', '데님공장'), ('#plants', '니트(스웨터)공장')]),
     f_h2='고객', f_l2=links([('#strengths', '강점'), ('#faq', '자주 묻는 질문'), ('#contact', '생산 문의'), ('en.html', 'English')]),
-    jslabels='{"need":"회사·브랜드명과 담당자 이름을 입력해 주세요.","subj":"[생산 문의]","sending":"보내는 중입니다… (최대 20초)","ok":"문의가 접수되었습니다. 확인 후 연락드리겠습니다.","fail":"전송에 실패했습니다. 다음 주소로 직접 메일을 보내 주세요:","f":["회사·브랜드명","담당자","이메일·연락처","품목","원단·혼용률","예상 수량","희망 납기","요청 사항"]}',
+    jslabels='{"need":"회사·브랜드명과 담당자 이름을 입력해 주세요.","subj":"[생산 문의]","sending":"보내는 중입니다… (최대 20초)","ok":"문의가 접수되었습니다. 확인 후 연락드리겠습니다.","activate":"문의 양식 설정이 아직 끝나지 않았습니다. info@newdaytc.com 으로 직접 보내 주세요. (관리자: 메일함의 FormSubmit 인증 메일에서 Activate Form을 눌러 주세요)","fail":"전송에 실패했습니다. 다음 주소로 직접 메일을 보내 주세요:","f":["회사·브랜드명","담당자","이메일·연락처","품목","원단·혼용률","예상 수량","희망 납기","요청 사항"]}',
 )
 
 en = dict(
@@ -610,7 +612,7 @@ en = dict(
     f_info=f'CEO Kim Sungjin · Business Registration No. 419-86-01283<br>{ADDR_EN}<br>info@newdaytc.com',
     f_h1='Factories', f_l1=links([('#plants', 'Garment sewing'), ('#plants', 'Denim'), ('#plants', 'Knit (sweater)')]),
     f_h2='Customers', f_l2=links([('#strengths', 'Why Newday'), ('#faq', 'FAQ'), ('#contact', 'Get a quote'), ('index.html', '한국어')]),
-    jslabels='{"need":"Please enter your company or brand and your name.","subj":"[Production inquiry]","sending":"Sending… (up to 20 seconds)","ok":"Thank you. Your inquiry has been received and we will get back to you soon.","fail":"Sending failed. Please email us directly at","f":["Company or brand","Contact name","Email or phone","Product type","Fabric and composition","Estimated quantity","Target delivery date","Details"]}',
+    jslabels='{"need":"Please enter your company or brand and your name.","subj":"[Production inquiry]","sending":"Sending… (up to 20 seconds)","ok":"Thank you. Your inquiry has been received and we will get back to you soon.","activate":"Our inquiry form is still being set up. Please email us at info@newdaytc.com.","fail":"Sending failed. Please email us directly at","f":["Company or brand","Contact name","Email or phone","Product type","Fabric and composition","Estimated quantity","Target delivery date","Details"]}',
 )
 
 ko.update(

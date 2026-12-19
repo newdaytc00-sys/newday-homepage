@@ -584,7 +584,7 @@ footer a:hover{color:var(--paper)}
 {
   const f = document.getElementById('quote');
   const v = id => document.getElementById(id).value.trim();
-  const L = {"need":"회사·브랜드명과 담당자 이름을 입력해 주세요.","subj":"[생산 문의]","sending":"보내는 중입니다… (최대 20초)","ok":"문의가 접수되었습니다. 확인 후 연락드리겠습니다.","fail":"전송에 실패했습니다. 다음 주소로 직접 메일을 보내 주세요:","f":["회사·브랜드명","담당자","이메일·연락처","품목","원단·혼용률","예상 수량","희망 납기","요청 사항"]};
+  const L = {"need":"회사·브랜드명과 담당자 이름을 입력해 주세요.","subj":"[생산 문의]","sending":"보내는 중입니다… (최대 20초)","ok":"문의가 접수되었습니다. 확인 후 연락드리겠습니다.","activate":"문의 양식 설정이 아직 끝나지 않았습니다. info@newdaytc.com 으로 직접 보내 주세요. (관리자: 메일함의 FormSubmit 인증 메일에서 Activate Form을 눌러 주세요)","fail":"전송에 실패했습니다. 다음 주소로 직접 메일을 보내 주세요:","f":["회사·브랜드명","담당자","이메일·연락처","품목","원단·혼용률","예상 수량","희망 납기","요청 사항"]};
   const btn = f.querySelector('button[type=submit]');
   f.addEventListener('submit', async e => {
     e.preventDefault();
@@ -606,12 +606,14 @@ footer a:hover{color:var(--paper)}
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
       out.textContent = L.ok; f.reset();
     } catch (err) {
+      const why = err.name === 'AbortError' ? 'timeout' : String(err.message || err);
+      if (/activat/i.test(why)) { out.textContent = L.activate; return; }
       const body = ids.map((id, i) => L.f[i] + ': ' + v(id)).join('\n');
       out.innerHTML = '';
       const a = document.createElement('a');
       a.href = 'mailto:info@newdaytc.com?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
       a.textContent = 'info@newdaytc.com';
-      out.append(L.fail + ' ', a);
+      out.append(L.fail + ' ', a, ' (' + why + ')');
     } finally { btn.disabled = false; }
   });
 }

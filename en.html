@@ -584,7 +584,7 @@ footer a:hover{color:var(--paper)}
 {
   const f = document.getElementById('quote');
   const v = id => document.getElementById(id).value.trim();
-  const L = {"need":"Please enter your company or brand and your name.","subj":"[Production inquiry]","sending":"Sending… (up to 20 seconds)","ok":"Thank you. Your inquiry has been received and we will get back to you soon.","fail":"Sending failed. Please email us directly at","f":["Company or brand","Contact name","Email or phone","Product type","Fabric and composition","Estimated quantity","Target delivery date","Details"]};
+  const L = {"need":"Please enter your company or brand and your name.","subj":"[Production inquiry]","sending":"Sending… (up to 20 seconds)","ok":"Thank you. Your inquiry has been received and we will get back to you soon.","activate":"Our inquiry form is still being set up. Please email us at info@newdaytc.com.","fail":"Sending failed. Please email us directly at","f":["Company or brand","Contact name","Email or phone","Product type","Fabric and composition","Estimated quantity","Target delivery date","Details"]};
   const btn = f.querySelector('button[type=submit]');
   f.addEventListener('submit', async e => {
     e.preventDefault();
@@ -606,12 +606,14 @@ footer a:hover{color:var(--paper)}
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
       out.textContent = L.ok; f.reset();
     } catch (err) {
+      const why = err.name === 'AbortError' ? 'timeout' : String(err.message || err);
+      if (/activat/i.test(why)) { out.textContent = L.activate; return; }
       const body = ids.map((id, i) => L.f[i] + ': ' + v(id)).join('\n');
       out.innerHTML = '';
       const a = document.createElement('a');
       a.href = 'mailto:info@newdaytc.com?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
       a.textContent = 'info@newdaytc.com';
-      out.append(L.fail + ' ', a);
+      out.append(L.fail + ' ', a, ' (' + why + ')');
     } finally { btn.disabled = false; }
   });
 }
