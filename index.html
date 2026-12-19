@@ -190,11 +190,29 @@ footer a:hover{color:var(--paper)}
 .chk em{font-family:var(--serif);font-style:normal;font-variation-settings:"opsz" 18;color:#b9b4ab;min-width:24px}
 .maps{display:flex;gap:20px;margin-top:18px;font-size:14px}
 .maps a{color:var(--paper)}
-.totop{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:60;width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px rgba(28,28,26,.6);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
+.totop{position:fixed;right:clamp(16px,2.4vw,32px);bottom:calc(clamp(16px,2.4vw,32px) + 64px);z-index:60;width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px rgba(28,28,26,.6);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
 .totop.show{opacity:1;visibility:visible;transform:none}
 .totop:hover{background:#000}
 .totop:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .totop svg{width:20px;height:20px}
+.chat-btn{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:61;width:56px;height:56px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px -10px rgba(28,28,26,.65);transition:transform .2s,background .2s}
+.chat-btn:hover{background:#000;transform:translateY(-2px)}
+.chat-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.chat-btn svg{width:26px;height:26px}
+.chat{position:fixed;right:clamp(16px,2.4vw,32px);bottom:calc(clamp(16px,2.4vw,32px) + 70px);z-index:62;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 120px);overflow:auto;background:var(--paper);border:1px solid var(--ink);box-shadow:0 30px 60px -30px rgba(28,28,26,.55)}
+.chat[hidden]{display:none}
+.chat-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 14px;background:var(--ink);color:var(--bg)}
+.chat-hd b{font-size:17px}
+.chat-hd p{font-size:13px;color:#cfcac0;margin-top:4px;line-height:1.5}
+.chat-x{background:none;border:0;color:var(--bg);font-size:26px;line-height:1;cursor:pointer;padding:0 2px}
+#chat-form{display:grid;grid-template-columns:1fr;gap:12px;padding:16px 20px 6px;margin:0}
+#chat-form label{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--muted)}
+#chat-form input,#chat-form textarea{font:inherit;font-size:15px;font-weight:400;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:6px 0;border-radius:0;resize:vertical}
+#chat-form input:focus,#chat-form textarea:focus{outline:none;border-bottom-color:var(--ink)}
+#chat-form .btn{justify-self:start;margin-top:4px}
+#chat-out{font-size:13.5px;color:var(--ink);margin:0}
+.chat-ln{display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px 20px 18px;font-size:13.5px;border-top:1px solid var(--line);margin-top:10px}
+.chat-ln a{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.totop{transition:none}}
 .ribbon{background:var(--ink);color:var(--bg);text-align:center;font-size:12.5px;padding:8px 16px;letter-spacing:.02em}
 .ex{display:inline-block;margin-left:10px;font-size:10.5px;letter-spacing:.12em;border:1px solid currentColor;padding:1px 7px;border-radius:99px;vertical-align:middle;opacity:.7}
@@ -590,6 +608,20 @@ footer a:hover{color:var(--paper)}
   </div>
 </footer>
 
+<div class="chat" id="chat" role="dialog" aria-labelledby="chat-h" hidden>
+  <div class="chat-hd"><div><b id="chat-h">무엇을 도와드릴까요?</b><p>남겨 주시면 담당자가 확인 후 연락드립니다.<br>평일 10:00–16:00</p></div><button class="chat-x" type="button" aria-label="닫기">×</button></div>
+  <form id="chat-form" novalidate>
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <label>회사·브랜드명 *<input name="company" autocomplete="organization" maxlength="100"></label>
+    <label>담당자 *<input name="name" autocomplete="name" maxlength="50"></label>
+    <label>이메일 또는 연락처<input name="contact" autocomplete="email" maxlength="100" placeholder="name@brand.com"></label>
+    <label>문의 내용<textarea name="message" rows="3" maxlength="3000"></textarea></label>
+    <button class="btn" type="submit">보내기 <span aria-hidden="true">→</span></button>
+    <p class="msg" id="chat-out" aria-live="polite" hidden></p>
+  </form>
+  <div class="chat-ln"><a href="tel:16009593">전화 1600-9593</a><a href="mailto:info@newdaytc.com">이메일</a><a href="#contact">자세한 견적 문의</a></div>
+</div>
+<button class="chat-btn" type="button" aria-label="상담 문의" title="상담 문의" aria-controls="chat" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1z"/><path d="M17 19q0 2-4 2h-1"/></svg></button>
 <button class="totop" type="button" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>
 {
@@ -601,37 +633,49 @@ footer a:hover{color:var(--paper)}
 {
   const f = document.getElementById('quote');
   const v = id => document.getElementById(id).value.trim();
-  const L = {"need":"회사·브랜드명과 담당자 이름을 입력해 주세요.","subj":"[생산 문의]","sending":"보내는 중입니다… (최대 20초)","ok":"문의가 접수되었습니다. 확인 후 연락드리겠습니다.","activate":"문의 양식 설정이 아직 끝나지 않았습니다. info@newdaytc.com 으로 직접 보내 주세요. (관리자: 메일함의 FormSubmit 인증 메일에서 Activate Form을 눌러 주세요)","fail":"전송에 실패했습니다. 다음 주소로 직접 메일을 보내 주세요:","f":["회사·브랜드명","담당자","이메일·연락처","품목","원단·혼용률","예상 수량","희망 납기","요청 사항"]};
-  const btn = f.querySelector('button[type=submit]');
-  f.addEventListener('submit', async e => {
-    e.preventDefault();
-    const out = document.getElementById('q-out');
+  const L = {"need":"회사·브랜드명과 담당자 이름을 입력해 주세요.","subj":"[생산 문의]","sending":"보내는 중입니다… (최대 20초)","ok":"문의가 접수되었습니다. 확인 후 연락드리겠습니다.","rate":"잠시 후 다시 보내 주세요. 짧은 시간에 너무 많이 보냈습니다.","fail":"전송에 실패했습니다. 다음 주소로 직접 메일을 보내 주세요:","f":["회사·브랜드명","담당자","이메일·연락처","품목","원단·혼용률","예상 수량","희망 납기","요청 사항"]};
+  const API = 'https://erp.newdaytc.com/api/public/inquiries';
+  async function send(data, out, btn, onOk) {
     out.hidden = false;
-    if (f.elements._honey && f.elements._honey.value) return;
-    if (!v('q-company') || !v('q-name')) { out.textContent = L.need; return; }
-    const ids = ['q-company','q-name','q-phone','q-type','q-mat','q-qty','q-due','q-msg'];
-    const data = { _subject: L.subj + ' ' + v('q-company'), _template: 'table' };
-    ids.forEach((id, i) => { data[L.f[i]] = v(id); });
-    if (v('q-phone').includes('@')) data._replyto = v('q-phone');
+    if (data._honey) return;
+    if (!data.company || !data.name) { out.textContent = L.need; return; }
+    Object.assign(data, { lang: document.documentElement.lang === 'en' ? 'en' : 'ko', page: location.href.slice(0, 300) });
     btn.disabled = true; out.textContent = L.sending;
+    let why = '';
     try {
       const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
-      const r = await fetch('https://formsubmit.co/ajax/info@newdaytc.com', {
-        method: 'POST', headers: { 'Accept': 'application/json' }, body: new URLSearchParams(data), signal: ctl.signal });
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctl.signal });
       clearTimeout(t);
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
-      out.textContent = L.ok; f.reset();
-    } catch (err) {
-      const why = err.name === 'AbortError' ? 'timeout' : String(err.message || err);
-      if (/activat/i.test(why)) { out.textContent = L.activate; return; }
-      const body = ids.map((id, i) => L.f[i] + ': ' + v(id)).join('\n');
-      out.innerHTML = '';
-      const a = document.createElement('a');
-      a.href = 'mailto:info@newdaytc.com?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
-      a.textContent = 'info@newdaytc.com';
-      out.append(L.fail + ' ', a, ' (' + why + ')');
-    } finally { btn.disabled = false; }
+      if (r.status === 201 && j.ok) { out.textContent = L.ok; onOk(); return; }
+      if (r.status === 429) { out.textContent = L.rate; return; }
+      why = j.error || String(r.status);
+    } catch (err) { why = err.name === 'AbortError' ? 'timeout' : 'network'; }
+    finally { btn.disabled = false; }
+    const body = Object.entries(data).filter(([k, x]) => x && !k.startsWith('_') && k !== 'page').map(([k, x]) => k + ': ' + x).join('\n');
+    out.innerHTML = '';
+    const a = document.createElement('a');
+    a.href = 'mailto:info@newdaytc.com?subject=' + encodeURIComponent(L.subj + ' ' + data.company) + '&body=' + encodeURIComponent(body);
+    a.textContent = 'info@newdaytc.com';
+    out.append(L.fail + ' ', a, ' (' + why + ')');
+  }
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    send({ company: v('q-company'), name: v('q-name'), contact: v('q-phone'), product_type: v('q-type'), fabric: v('q-mat'),
+           quantity: v('q-qty'), due: v('q-due'), message: v('q-msg'), source: 'form', _honey: f.elements._honey.value },
+         document.getElementById('q-out'), f.querySelector('button[type=submit]'), () => f.reset());
+  });
+  const cb = document.querySelector('.chat-btn'), cp = document.getElementById('chat'), cf = document.getElementById('chat-form');
+  const setOpen = open => { cp.hidden = !open; cb.setAttribute('aria-expanded', open); if (open) cf.elements.company.focus(); };
+  cb.addEventListener('click', () => setOpen(cp.hidden));
+  cp.querySelector('.chat-x').addEventListener('click', () => { setOpen(false); cb.focus(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !cp.hidden) { setOpen(false); cb.focus(); } });
+  cp.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  cf.addEventListener('submit', e => {
+    e.preventDefault();
+    const g = n => cf.elements[n].value.trim();
+    send({ company: g('company'), name: g('name'), contact: g('contact'), message: g('message'), source: 'chat', _honey: g('_honey') },
+         document.getElementById('chat-out'), cf.querySelector('button[type=submit]'), () => cf.reset());
   });
 }
 </script>

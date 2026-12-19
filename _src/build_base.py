@@ -194,11 +194,29 @@ footer a:hover{color:var(--paper)}
 .chk em{font-family:var(--serif);font-style:normal;font-variation-settings:"opsz" 18;color:#b9b4ab;min-width:24px}
 .maps{display:flex;gap:20px;margin-top:18px;font-size:14px}
 .maps a{color:var(--paper)}
-.totop{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:60;width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px rgba(28,28,26,.6);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
+.totop{position:fixed;right:clamp(16px,2.4vw,32px);bottom:calc(clamp(16px,2.4vw,32px) + 64px);z-index:60;width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px rgba(28,28,26,.6);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
 .totop.show{opacity:1;visibility:visible;transform:none}
 .totop:hover{background:#000}
 .totop:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .totop svg{width:20px;height:20px}
+.chat-btn{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:61;width:56px;height:56px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px -10px rgba(28,28,26,.65);transition:transform .2s,background .2s}
+.chat-btn:hover{background:#000;transform:translateY(-2px)}
+.chat-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.chat-btn svg{width:26px;height:26px}
+.chat{position:fixed;right:clamp(16px,2.4vw,32px);bottom:calc(clamp(16px,2.4vw,32px) + 70px);z-index:62;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 120px);overflow:auto;background:var(--paper);border:1px solid var(--ink);box-shadow:0 30px 60px -30px rgba(28,28,26,.55)}
+.chat[hidden]{display:none}
+.chat-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 14px;background:var(--ink);color:var(--bg)}
+.chat-hd b{font-size:17px}
+.chat-hd p{font-size:13px;color:#cfcac0;margin-top:4px;line-height:1.5}
+.chat-x{background:none;border:0;color:var(--bg);font-size:26px;line-height:1;cursor:pointer;padding:0 2px}
+#chat-form{display:grid;grid-template-columns:1fr;gap:12px;padding:16px 20px 6px;margin:0}
+#chat-form label{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--muted)}
+#chat-form input,#chat-form textarea{font:inherit;font-size:15px;font-weight:400;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:6px 0;border-radius:0;resize:vertical}
+#chat-form input:focus,#chat-form textarea:focus{outline:none;border-bottom-color:var(--ink)}
+#chat-form .btn{justify-self:start;margin-top:4px}
+#chat-out{font-size:13.5px;color:var(--ink);margin:0}
+.chat-ln{display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px 20px 18px;font-size:13.5px;border-top:1px solid var(--line);margin-top:10px}
+.chat-ln a{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.totop{transition:none}}
 </style>
 </head>
@@ -395,6 +413,20 @@ ${form}
   </div>
 </footer>
 
+<div class="chat" id="chat" role="dialog" aria-labelledby="chat-h" hidden>
+  <div class="chat-hd"><div><b id="chat-h">${ch_title}</b><p>${ch_sub}</p></div><button class="chat-x" type="button" aria-label="${ch_close}">×</button></div>
+  <form id="chat-form" novalidate>
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <label>${ch_company}<input name="company" autocomplete="organization" maxlength="100"></label>
+    <label>${ch_name}<input name="name" autocomplete="name" maxlength="50"></label>
+    <label>${ch_contact}<input name="contact" autocomplete="email" maxlength="100" placeholder="name@brand.com"></label>
+    <label>${ch_msg}<textarea name="message" rows="3" maxlength="3000"></textarea></label>
+    <button class="btn" type="submit">${ch_send} <span aria-hidden="true">→</span></button>
+    <p class="msg" id="chat-out" aria-live="polite" hidden></p>
+  </form>
+  <div class="chat-ln">${ch_links}</div>
+</div>
+<button class="chat-btn" type="button" aria-label="${ch_open}" title="${ch_open}" aria-controls="chat" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1z"/><path d="M17 19q0 2-4 2h-1"/></svg></button>
 <button class="totop" type="button" aria-label="${totop}" title="${totop}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>
 {
@@ -407,36 +439,48 @@ ${form}
   const f = document.getElementById('quote');
   const v = id => document.getElementById(id).value.trim();
   const L = ${jslabels};
-  const btn = f.querySelector('button[type=submit]');
-  f.addEventListener('submit', async e => {
-    e.preventDefault();
-    const out = document.getElementById('q-out');
+  const API = 'https://erp.newdaytc.com/api/public/inquiries';
+  async function send(data, out, btn, onOk) {
     out.hidden = false;
-    if (f.elements._honey && f.elements._honey.value) return;
-    if (!v('q-company') || !v('q-name')) { out.textContent = L.need; return; }
-    const ids = ['q-company','q-name','q-phone','q-type','q-mat','q-qty','q-due','q-msg'];
-    const data = { _subject: L.subj + ' ' + v('q-company'), _template: 'table' };
-    ids.forEach((id, i) => { data[L.f[i]] = v(id); });
-    if (v('q-phone').includes('@')) data._replyto = v('q-phone');
+    if (data._honey) return;
+    if (!data.company || !data.name) { out.textContent = L.need; return; }
+    Object.assign(data, { lang: document.documentElement.lang === 'en' ? 'en' : 'ko', page: location.href.slice(0, 300) });
     btn.disabled = true; out.textContent = L.sending;
+    let why = '';
     try {
       const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
-      const r = await fetch('https://formsubmit.co/ajax/info@newdaytc.com', {
-        method: 'POST', headers: { 'Accept': 'application/json' }, body: new URLSearchParams(data), signal: ctl.signal });
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctl.signal });
       clearTimeout(t);
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
-      out.textContent = L.ok; f.reset();
-    } catch (err) {
-      const why = err.name === 'AbortError' ? 'timeout' : String(err.message || err);
-      if (/activat/i.test(why)) { out.textContent = L.activate; return; }
-      const body = ids.map((id, i) => L.f[i] + ': ' + v(id)).join('\n');
-      out.innerHTML = '';
-      const a = document.createElement('a');
-      a.href = 'mailto:info@newdaytc.com?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
-      a.textContent = 'info@newdaytc.com';
-      out.append(L.fail + ' ', a, ' (' + why + ')');
-    } finally { btn.disabled = false; }
+      if (r.status === 201 && j.ok) { out.textContent = L.ok; onOk(); return; }
+      if (r.status === 429) { out.textContent = L.rate; return; }
+      why = j.error || String(r.status);
+    } catch (err) { why = err.name === 'AbortError' ? 'timeout' : 'network'; }
+    finally { btn.disabled = false; }
+    const body = Object.entries(data).filter(([k, x]) => x && !k.startsWith('_') && k !== 'page').map(([k, x]) => k + ': ' + x).join('\n');
+    out.innerHTML = '';
+    const a = document.createElement('a');
+    a.href = 'mailto:info@newdaytc.com?subject=' + encodeURIComponent(L.subj + ' ' + data.company) + '&body=' + encodeURIComponent(body);
+    a.textContent = 'info@newdaytc.com';
+    out.append(L.fail + ' ', a, ' (' + why + ')');
+  }
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    send({ company: v('q-company'), name: v('q-name'), contact: v('q-phone'), product_type: v('q-type'), fabric: v('q-mat'),
+           quantity: v('q-qty'), due: v('q-due'), message: v('q-msg'), source: 'form', _honey: f.elements._honey.value },
+         document.getElementById('q-out'), f.querySelector('button[type=submit]'), () => f.reset());
+  });
+  const cb = document.querySelector('.chat-btn'), cp = document.getElementById('chat'), cf = document.getElementById('chat-form');
+  const setOpen = open => { cp.hidden = !open; cb.setAttribute('aria-expanded', open); if (open) cf.elements.company.focus(); };
+  cb.addEventListener('click', () => setOpen(cp.hidden));
+  cp.querySelector('.chat-x').addEventListener('click', () => { setOpen(false); cb.focus(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !cp.hidden) { setOpen(false); cb.focus(); } });
+  cp.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  cf.addEventListener('submit', e => {
+    e.preventDefault();
+    const g = n => cf.elements[n].value.trim();
+    send({ company: g('company'), name: g('name'), contact: g('contact'), message: g('message'), source: 'chat', _honey: g('_honey') },
+         document.getElementById('chat-out'), cf.querySelector('button[type=submit]'), () => cf.reset());
   });
 }
 </script>
@@ -572,11 +616,14 @@ ko = dict(
         ('full', '요청 사항', '<textarea id="q-msg" placeholder="사이즈 구성, 색상, 부자재 등을 적어주세요."></textarea>'),
     ], ['의류 봉제 (우븐·컷앤소)', '데님', '니트(스웨터)', '기타']),
     send='문의 보내기', totop='맨 위로',
+    ch_open='상담 문의', ch_close='닫기', ch_title='무엇을 도와드릴까요?', ch_sub='남겨 주시면 담당자가 확인 후 연락드립니다.<br>평일 10:00–16:00',
+    ch_company='회사·브랜드명 *', ch_name='담당자 *', ch_contact='이메일 또는 연락처', ch_msg='문의 내용', ch_send='보내기',
+    ch_links='<a href="tel:16009593">전화 1600-9593</a><a href="mailto:info@newdaytc.com">이메일</a><a href="#contact">자세한 견적 문의</a>',
     f_name='㈜뉴데이트레이딩컴퍼니',
     f_info=f'대표 김성진 · 사업자등록번호 419-86-01283<br>{ADDR_KO}<br>대표전화 1600-9593 · info@newdaytc.com',
     f_h1='생산', f_l1=links([('#plants', '의류봉제공장'), ('#plants', '데님공장'), ('#plants', '니트(스웨터)공장')]),
     f_h2='고객', f_l2=links([('#strengths', '강점'), ('#faq', '자주 묻는 질문'), ('#contact', '생산 문의'), ('en.html', 'English')]),
-    jslabels='{"need":"회사·브랜드명과 담당자 이름을 입력해 주세요.","subj":"[생산 문의]","sending":"보내는 중입니다… (최대 20초)","ok":"문의가 접수되었습니다. 확인 후 연락드리겠습니다.","activate":"문의 양식 설정이 아직 끝나지 않았습니다. info@newdaytc.com 으로 직접 보내 주세요. (관리자: 메일함의 FormSubmit 인증 메일에서 Activate Form을 눌러 주세요)","fail":"전송에 실패했습니다. 다음 주소로 직접 메일을 보내 주세요:","f":["회사·브랜드명","담당자","이메일·연락처","품목","원단·혼용률","예상 수량","희망 납기","요청 사항"]}',
+    jslabels='{"need":"회사·브랜드명과 담당자 이름을 입력해 주세요.","subj":"[생산 문의]","sending":"보내는 중입니다… (최대 20초)","ok":"문의가 접수되었습니다. 확인 후 연락드리겠습니다.","rate":"잠시 후 다시 보내 주세요. 짧은 시간에 너무 많이 보냈습니다.","fail":"전송에 실패했습니다. 다음 주소로 직접 메일을 보내 주세요:","f":["회사·브랜드명","담당자","이메일·연락처","품목","원단·혼용률","예상 수량","희망 납기","요청 사항"]}',
 )
 
 en = dict(
@@ -625,11 +672,14 @@ en = dict(
         ('full', 'Details', '<textarea id="q-msg" placeholder="Size range, colors, trims and other requirements"></textarea>'),
     ], ['Woven / cut-and-sew', 'Denim', 'Knit (sweater)', 'Other']),
     send='Send inquiry', totop='Back to top',
+    ch_open='Contact us', ch_close='Close', ch_title='How can we help?', ch_sub='Leave a message and our team will get back to you.<br>Mon–Fri 10:00–16:00 KST',
+    ch_company='Company or brand *', ch_name='Your name *', ch_contact='Email', ch_msg='Message', ch_send='Send',
+    ch_links='<a href="mailto:info@newdaytc.com">info@newdaytc.com</a><a href="#contact">Detailed quote form</a>',
     f_name='Newday Trading Company Co., Ltd.',
     f_info=f'CEO Kim Sungjin · Business Registration No. 419-86-01283<br>{ADDR_EN}<br>info@newdaytc.com',
     f_h1='Factories', f_l1=links([('#plants', 'Garment sewing'), ('#plants', 'Denim'), ('#plants', 'Knit (sweater)')]),
     f_h2='Customers', f_l2=links([('#strengths', 'Why Newday'), ('#faq', 'FAQ'), ('#contact', 'Get a quote'), ('index.html', '한국어')]),
-    jslabels='{"need":"Please enter your company or brand and your name.","subj":"[Production inquiry]","sending":"Sending… (up to 20 seconds)","ok":"Thank you. Your inquiry has been received and we will get back to you soon.","activate":"Our inquiry form is still being set up. Please email us at info@newdaytc.com.","fail":"Sending failed. Please email us directly at","f":["Company or brand","Contact name","Email or phone","Product type","Fabric and composition","Estimated quantity","Target delivery date","Details"]}',
+    jslabels='{"need":"Please enter your company or brand and your name.","subj":"[Production inquiry]","sending":"Sending… (up to 20 seconds)","ok":"Thank you. Your inquiry has been received and we will get back to you soon.","rate":"Too many requests in a short time. Please try again in a few minutes.","fail":"Sending failed. Please email us directly at","f":["Company or brand","Contact name","Email or phone","Product type","Fabric and composition","Estimated quantity","Target delivery date","Details"]}',
 )
 
 ko.update(
