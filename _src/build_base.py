@@ -195,6 +195,12 @@ footer a:hover{color:var(--paper)}
 .chk em{font-family:var(--serif);font-style:normal;font-variation-settings:"opsz" 18;color:#b9b4ab;min-width:24px}
 .maps{display:flex;gap:20px;margin-top:18px;font-size:14px}
 .maps a{color:var(--paper)}
+.totop{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:60;width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px rgba(28,28,26,.6);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:#000}
+.totop:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.totop svg{width:20px;height:20px}
+@media (prefers-reduced-motion:reduce){.totop{transition:none}}
 </style>
 </head>
 <body>
@@ -394,7 +400,14 @@ ${form}
   </div>
 </footer>
 
+<button class="totop" type="button" aria-label="${totop}" title="${totop}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>
+{
+  const tt = document.querySelector('.totop');
+  const onScroll = () => tt.classList.toggle('show', scrollY > 600);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  tt.addEventListener('click', () => { scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+}
 {
   const f = document.getElementById('quote');
   const v = id => document.getElementById(id).value.trim();
@@ -563,7 +576,7 @@ ko = dict(
         ('full', '희망 납기', '<input id="q-due" placeholder="예: 2027년 2월 말">'),
         ('full', '요청 사항', '<textarea id="q-msg" placeholder="사이즈 구성, 색상, 부자재 등을 적어주세요."></textarea>'),
     ], ['의류 봉제 (우븐·컷앤소)', '데님', '니트(스웨터)', '기타']),
-    send='문의 보내기',
+    send='문의 보내기', totop='맨 위로',
     f_name='㈜뉴데이트레이딩컴퍼니',
     f_info=f'대표 김성진 · 사업자등록번호 419-86-01283<br>{ADDR_KO}<br>대표전화 1600-9593 · info@newdaytc.com',
     f_h1='생산', f_l1=links([('#plants', '의류봉제공장'), ('#plants', '데님공장'), ('#plants', '니트(스웨터)공장')]),
@@ -616,7 +629,7 @@ en = dict(
         ('full', 'Target delivery date', '<input id="q-due" placeholder="e.g. end of February 2027">'),
         ('full', 'Details', '<textarea id="q-msg" placeholder="Size range, colors, trims and other requirements"></textarea>'),
     ], ['Woven / cut-and-sew', 'Denim', 'Knit (sweater)', 'Other']),
-    send='Send inquiry',
+    send='Send inquiry', totop='Back to top',
     f_name='Newday Trading Company Co., Ltd.',
     f_info=f'CEO Kim Sungjin · Business Registration No. 419-86-01283<br>{ADDR_EN}<br>info@newdaytc.com',
     f_h1='Factories', f_l1=links([('#plants', 'Garment sewing'), ('#plants', 'Denim'), ('#plants', 'Knit (sweater)')]),
