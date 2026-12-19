@@ -48,7 +48,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .stage{position:relative;height:clamp(560px,56vw,780px)}
 .word{position:absolute;left:0;right:0;top:19%;text-align:center;font-family:var(--serif);font-weight:500;font-size:clamp(72px,20.6vw,296px);line-height:1;letter-spacing:.02em;margin:0;user-select:none}
 .pic{position:absolute;left:50%;top:3%;bottom:6%;width:clamp(200px,28vw,400px);transform:translateX(-50%);margin:0;overflow:hidden;box-shadow:0 30px 60px -30px rgba(28,28,26,.55)}
-.pic svg{display:block;width:100%;height:100%}
+.pic svg,.pic img{display:block;width:100%;height:100%;object-fit:cover}
 .pic figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;color:#f2efe9;background:linear-gradient(transparent,rgba(10,16,34,.55))}
 .pic figcaption.caps{color:#f2efe9}
 .c-l{position:absolute;left:0;top:4%}
@@ -96,7 +96,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 
 .plants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,36px)}
 .plant figure{margin:0;aspect-ratio:4/5;overflow:hidden}
-.plant svg{display:block;width:100%;height:100%}
+.plant svg,.plant img{display:block;width:100%;height:100%;object-fit:cover}
 .plant .t{display:flex;gap:14px;align-items:baseline;margin-top:22px;padding-top:16px;border-top:1px solid var(--ink)}
 .plant .t em{font-family:var(--serif);font-style:normal;font-size:20px}
 .plant h3{font-size:20px;font-weight:600;letter-spacing:-.02em}
@@ -213,7 +213,9 @@ footer a:hover{color:var(--paper)}
 .gallery figure.w2{grid-column:span 2}.gallery figure.h2{grid-row:span 2}
 .gallery figure.dark{background:#2a2925;color:#e4e0d8}
 .gallery figure.denim{background:#243a6a;color:#e4e0d8}
-.gallery svg{width:58%;max-height:70%;color:inherit}
+.gallery img,.news .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery figcaption{z-index:1;color:#f2efe9!important;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.gallery figure::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.45))}
 .gallery figcaption{position:absolute;left:14px;bottom:12px}
 .gallery .dark figcaption,.gallery .denim figcaption{color:#cfcac0}
 @media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery figure.w2{grid-column:span 2}}
@@ -291,7 +293,7 @@ footer a:hover{color:var(--paper)}
     <div class="stage">
       <p class="word" aria-hidden="true">NEWDAY</p>
       <figure class="pic">
-        <svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#twill)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg>
+        <img src="https://images.unsplash.com/photo-1773511237767-0e324389922a?fit=crop&w=800&h=1100&q=72&auto=format" alt="" fetchpriority="high">
         <figcaption class="caps tr">Denim · Sewing · Knit</figcaption>
       </figure>
       <div class="c-l caps tr">· Sewing<br>· Denim<br>· Knitwear<br>· OEM / ODM</div>
@@ -332,21 +334,21 @@ footer a:hover{color:var(--paper)}
       </div>
       <div class="plants">
         <article class="plant">
-          <figure><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#oxford)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg></figure>
+          <figure><img src="https://images.unsplash.com/photo-1630930678172-63343537a00a?fit=crop&w=800&h=1000&q=72&auto=format" alt="" loading="lazy" decoding="async"></figure>
           <div class="t"><em>01</em><h3>의류봉제공장</h3></div>
           <p>셔츠, 블라우스, 원피스, 아우터 같은 우븐·컷앤소 의류를 봉제합니다.</p>
           <div class="caps tr">Woven · Cut &amp; sew</div>
           <dl class="spec"><dt>생산 라인</dt><dd>8개 라인</dd><dt>재봉 설비</dt><dd>160대</dd><dt>월 생산</dt><dd>12만 장</dd><dt>최소 수량</dt><dd>스타일당 300장</dd></dl>
         </article>
         <article class="plant">
-          <figure><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#twill)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg></figure>
+          <figure><img src="https://images.unsplash.com/photo-1531169509526-f8f1fdaa4a67?fit=crop&w=800&h=1000&q=72&auto=format" alt="" loading="lazy" decoding="async"></figure>
           <div class="t"><em>02</em><h3>데님공장</h3></div>
           <p>청바지, 데님 재킷, 스커트 등 데님 의류를 봉제하고 가공합니다.</p>
           <div class="caps tr">Denim pants · Outerwear</div>
           <dl class="spec"><dt>생산 라인</dt><dd>5개 라인</dd><dt>워싱</dt><dd>스톤 · 효소 · 레이저</dd><dt>월 생산</dt><dd>10만 장</dd><dt>최소 수량</dt><dd>스타일당 500장</dd></dl>
         </article>
         <article class="plant">
-          <figure><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#knit)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg></figure>
+          <figure><img src="https://images.unsplash.com/photo-1612685180313-bdfe1d6896cd?fit=crop&w=800&h=1000&q=72&auto=format" alt="" loading="lazy" decoding="async"></figure>
           <div class="t"><em>03</em><h3>니트(스웨터)공장</h3></div>
           <p>스웨터, 가디건 등 니트웨어를 편직부터 마무리까지 생산합니다.</p>
           <div class="caps tr">Sweaters · Cardigans</div>
@@ -437,13 +439,13 @@ footer a:hover{color:var(--paper)}
         <p>사진이 준비되면 이 자리에 실제 공장 모습이 들어갑니다.</p>
       </div>
       <div class="gallery">
-        <figure class="w2 h2 dark"><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M18 98H142V108H18Z"/><path d="M30 98V44Q30 30 44 30H118Q132 30 132 44V60H112V50H54V98"/><path d="M118 60V82M114 82H122M118 82V90"/><circle cx="132" cy="48" r="10"/><path d="M60 98V70H100V98"/><path d="M70 30V20H82V30"/></g></svg><figcaption class="caps tr">Sewing line · 봉제 라인</figcaption></figure>
-        <figure><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M30 30H56M30 100H56M34 30V100M52 30V100"/><path d="M34 44H52M34 54H52M34 64H52M34 74H52M34 84H52"/><path d="M68 40H94M68 100H94M72 40V100M90 40V100"/><path d="M72 52H90M72 62H90M72 72H90M72 82H90"/><path d="M106 22H132M106 100H132M110 22V100M128 22V100"/><path d="M110 36H128M110 46H128M110 56H128M110 66H128M110 76H128M110 86H128"/><path d="M128 60Q150 70 140 104" stroke-dasharray="3 3"/></g></svg><figcaption class="caps tr">Thread room</figcaption></figure>
-        <figure class="denim"><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="28" y="76" width="104" height="18" rx="3"/><rect x="34" y="58" width="96" height="18" rx="3"/><rect x="26" y="40" width="102" height="18" rx="3"/><rect x="32" y="22" width="96" height="18" rx="3"/><path d="M34 85H126M40 67H124M32 49H122M38 31H122" stroke-dasharray="3 3" stroke-width="1.1"/></g></svg><figcaption class="caps tr">Denim</figcaption></figure>
-        <figure><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="62" cy="60" r="34"/><circle cx="62" cy="60" r="12"/><path d="M62 94H142V80H72"/><path d="M80 94V88M88 94V86M96 94V88M104 94V86M112 94V88M120 94V86M128 94V88M136 94V86"/></g></svg><figcaption class="caps tr">Pattern &amp; sample</figcaption></figure>
-        <figure><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M18 56H78V104H18Z"/><path d="M18 56 30 44H90L78 56M90 44V92L78 104"/><path d="M48 56V70"/><path d="M84 66H142V104H84Z"/><path d="M84 66 96 54H154L142 66M154 54V92L142 104"/><path d="M113 66V80"/></g></svg><figcaption class="caps tr">Packing</figcaption></figure>
-        <figure class="w2"><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M14 70H146V82H14Z"/><path d="M22 70V62M30 70V62M38 70V62M46 70V62M54 70V62M62 70V62M70 70V62M78 70V62M86 70V62M94 70V62M102 70V62M110 70V62M118 70V62M126 70V62M134 70V62"/><path d="M56 30H104V56H56Z"/><path d="M64 30V20H96V30M80 56V62"/><path d="M24 82V104M136 82V104M18 104H142"/></g></svg><figcaption class="caps tr">Knitting · 편직</figcaption></figure>
-        <figure class="w2 dark"><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="28" y="76" width="104" height="18" rx="3"/><rect x="34" y="58" width="96" height="18" rx="3"/><rect x="26" y="40" width="102" height="18" rx="3"/><rect x="32" y="22" width="96" height="18" rx="3"/><path d="M34 85H126M40 67H124M32 49H122M38 31H122" stroke-dasharray="3 3" stroke-width="1.1"/></g></svg><figcaption class="caps tr">Finishing · 마무리</figcaption></figure>
+        <figure class="w2 h2"><img src="https://images.unsplash.com/photo-1589793463357-5fb813435467?fit=crop&w=1000&h=900&q=70&auto=format" alt="" loading="lazy" decoding="async"><figcaption class="caps tr">Sewing line · 봉제 라인</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1692972622641-fe6bf95aaca7?fit=crop&w=600&h=500&q=70&auto=format" alt="" loading="lazy" decoding="async"><figcaption class="caps tr">Thread room</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1645859724073-d9bff094b1c7?fit=crop&w=600&h=500&q=70&auto=format" alt="" loading="lazy" decoding="async"><figcaption class="caps tr">Denim</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1786276479250-e5840e89742e?fit=crop&w=600&h=500&q=70&auto=format" alt="" loading="lazy" decoding="async"><figcaption class="caps tr">Pattern &amp; sample</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1769981281734-4d8cf9fe7b75?fit=crop&w=600&h=500&q=70&auto=format" alt="" loading="lazy" decoding="async"><figcaption class="caps tr">Finished goods</figcaption></figure>
+        <figure class="w2"><img src="https://images.unsplash.com/photo-1612685180089-1c0a0182d7ef?fit=crop&w=1000&h=500&q=70&auto=format" alt="" loading="lazy" decoding="async"><figcaption class="caps tr">Knitting · 편직</figcaption></figure>
+        <figure class="w2"><img src="https://images.unsplash.com/photo-1534639077088-d702bcf685e7?fit=crop&w=1000&h=500&q=70&auto=format" alt="" loading="lazy" decoding="async"><figcaption class="caps tr">Fabric · 원단</figcaption></figure>
       </div>
     </div>
   </section>
@@ -499,9 +501,9 @@ footer a:hover{color:var(--paper)}
         <p>설비, 인증, 공장 방문 소식을 전합니다.</p>
       </div>
       <div class="news">
-        <a href="#news"><div class="thumb" style="background:#9b968c"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#knit)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg></div><time class="caps">2026. 11</time><h3>니트공장 편직기 12대 증설, 월 생산 8만 장 체제로</h3></a>
-        <a href="#news"><div class="thumb" style="background:#243a6a"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#twill)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg></div><time class="caps">2026. 09</time><h3>데님공장 레이저 워싱 설비 도입, 친환경 가공 확대</h3></a>
-        <a href="#news"><div class="thumb" style="background:#d3d6dc"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#oxford)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg></div><time class="caps">2026. 06</time><h3>호주·미국 바이어 공장 방문, 2027 S/S 생산 협의</h3></a>
+        <a href="#news"><div class="thumb"><img src="https://images.unsplash.com/photo-1612685180040-e120061d47e3?fit=crop&w=800&h=500&q=70&auto=format" alt="" loading="lazy" decoding="async"></div><time class="caps">2026. 11</time><h3>니트공장 편직기 12대 증설, 월 생산 8만 장 체제로</h3></a>
+        <a href="#news"><div class="thumb"><img src="https://images.unsplash.com/photo-1770795263937-cf927f63c001?fit=crop&w=800&h=500&q=70&auto=format" alt="" loading="lazy" decoding="async"></div><time class="caps">2026. 09</time><h3>데님공장 레이저 워싱 설비 도입, 친환경 가공 확대</h3></a>
+        <a href="#news"><div class="thumb"><img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?fit=crop&w=800&h=500&q=70&auto=format" alt="" loading="lazy" decoding="async"></div><time class="caps">2026. 06</time><h3>호주·미국 바이어 공장 방문, 2027 S/S 생산 협의</h3></a>
       </div>
     </div>
   </section>

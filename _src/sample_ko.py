@@ -41,7 +41,9 @@ CSS = r'''
 .gallery figure.w2{grid-column:span 2}.gallery figure.h2{grid-row:span 2}
 .gallery figure.dark{background:#2a2925;color:#e4e0d8}
 .gallery figure.denim{background:#243a6a;color:#e4e0d8}
-.gallery svg{width:58%;max-height:70%;color:inherit}
+.gallery img,.news .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery figcaption{z-index:1;color:#f2efe9!important;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.gallery figure::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.45))}
 .gallery figcaption{position:absolute;left:14px;bottom:12px}
 .gallery .dark figcaption,.gallery .denim figcaption{color:#cfcac0}
 @media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery figure.w2{grid-column:span 2}}
@@ -76,6 +78,9 @@ ILL = {
  'tape': f'<svg viewBox="0 0 160 120" aria-hidden="true"><g {G}><circle cx="62" cy="60" r="34"/><circle cx="62" cy="60" r="12"/><path d="M62 94H142V80H72"/><path d="M80 94V88M88 94V86M96 94V88M104 94V86M112 94V88M120 94V86M128 94V88M136 94V86"/></g></svg>',
  'boxes': f'<svg viewBox="0 0 160 120" aria-hidden="true"><g {G}><path d="M18 56H78V104H18Z"/><path d="M18 56 30 44H90L78 56M90 44V92L78 104"/><path d="M48 56V70"/><path d="M84 66H142V104H84Z"/><path d="M84 66 96 54H154L142 66M154 54V92L142 104"/><path d="M113 66V80"/></g></svg>',
 }
+
+def img(i, w, h):
+    return f'<img src="https://images.unsplash.com/photo-{i}?fit=crop&w={w}&h={h}&q=70&auto=format" alt="" loading="lazy" decoding="async">'
 
 def logo(txt, style):
     return f'<div style="{style}">{txt}</div>'
@@ -167,13 +172,13 @@ GALLERY = f'''  <section class="sec" id="inside">
     <div class="wrap">
 {sh('Inside the factory · 공장 안', '옷이 만들어지는<br>자리를 공개합니다', '사진이 준비되면 이 자리에 실제 공장 모습이 들어갑니다.')}
       <div class="gallery">
-        <figure class="w2 h2 dark">{ILL['machine']}<figcaption class="caps tr">Sewing line · 봉제 라인</figcaption></figure>
-        <figure>{ILL['spools']}<figcaption class="caps tr">Thread room</figcaption></figure>
-        <figure class="denim">{ILL['stack']}<figcaption class="caps tr">Denim</figcaption></figure>
-        <figure>{ILL['tape']}<figcaption class="caps tr">Pattern &amp; sample</figcaption></figure>
-        <figure>{ILL['boxes']}<figcaption class="caps tr">Packing</figcaption></figure>
-        <figure class="w2">{ILL['knitter']}<figcaption class="caps tr">Knitting · 편직</figcaption></figure>
-        <figure class="w2 dark">{ILL['stack']}<figcaption class="caps tr">Finishing · 마무리</figcaption></figure>
+        <figure class="w2 h2">{img('1589793463357-5fb813435467', 1000, 900)}<figcaption class="caps tr">Sewing line · 봉제 라인</figcaption></figure>
+        <figure>{img('1692972622641-fe6bf95aaca7', 600, 500)}<figcaption class="caps tr">Thread room</figcaption></figure>
+        <figure>{img('1645859724073-d9bff094b1c7', 600, 500)}<figcaption class="caps tr">Denim</figcaption></figure>
+        <figure>{img('1786276479250-e5840e89742e', 600, 500)}<figcaption class="caps tr">Pattern &amp; sample</figcaption></figure>
+        <figure>{img('1769981281734-4d8cf9fe7b75', 600, 500)}<figcaption class="caps tr">Finished goods</figcaption></figure>
+        <figure class="w2">{img('1612685180089-1c0a0182d7ef', 1000, 500)}<figcaption class="caps tr">Knitting · 편직</figcaption></figure>
+        <figure class="w2">{img('1534639077088-d702bcf685e7', 1000, 500)}<figcaption class="caps tr">Fabric · 원단</figcaption></figure>
       </div>
     </div>
   </section>
@@ -195,15 +200,15 @@ VOICES = f'''  <section class="sec paper" id="voices">
 '''
 rep('  <section class="sec paper" id="market">', VOICES + '  <section class="sec" id="market">')
 
-def thumb(bg, pat):
-    return f'<div class="thumb" style="background:{bg}"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#{pat})"/><rect width="100%" height="100%" fill="url(#shade)"/></svg></div>'
+def thumb(i):
+    return f'<div class="thumb">{img(i, 800, 500)}</div>'
 NEWS = f'''  <section class="sec paper" id="news">
     <div class="wrap">
 {sh('News · 소식', '뉴데이트레이딩의<br>최근 소식', '설비, 인증, 공장 방문 소식을 전합니다.')}
       <div class="news">
-        <a href="#news">{thumb('#9b968c', 'knit')}<time class="caps">2026. 11</time><h3>니트공장 편직기 12대 증설, 월 생산 8만 장 체제로</h3></a>
-        <a href="#news">{thumb('#243a6a', 'twill')}<time class="caps">2026. 09</time><h3>데님공장 레이저 워싱 설비 도입, 친환경 가공 확대</h3></a>
-        <a href="#news">{thumb('#d3d6dc', 'oxford')}<time class="caps">2026. 06</time><h3>호주·미국 바이어 공장 방문, 2027 S/S 생산 협의</h3></a>
+        <a href="#news">{thumb('1612685180040-e120061d47e3')}<time class="caps">2026. 11</time><h3>니트공장 편직기 12대 증설, 월 생산 8만 장 체제로</h3></a>
+        <a href="#news">{thumb('1770795263937-cf927f63c001')}<time class="caps">2026. 09</time><h3>데님공장 레이저 워싱 설비 도입, 친환경 가공 확대</h3></a>
+        <a href="#news">{thumb('1441984904996-e0b6ba687e04')}<time class="caps">2026. 06</time><h3>호주·미국 바이어 공장 방문, 2027 S/S 생산 협의</h3></a>
       </div>
     </div>
   </section>

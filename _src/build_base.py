@@ -52,7 +52,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .stage{position:relative;height:clamp(560px,56vw,780px)}
 .word{position:absolute;left:0;right:0;top:19%;text-align:center;font-family:var(--serif);font-weight:500;font-size:clamp(72px,20.6vw,296px);line-height:1;letter-spacing:.02em;margin:0;user-select:none}
 .pic{position:absolute;left:50%;top:3%;bottom:6%;width:clamp(200px,28vw,400px);transform:translateX(-50%);margin:0;overflow:hidden;box-shadow:0 30px 60px -30px rgba(28,28,26,.55)}
-.pic svg{display:block;width:100%;height:100%}
+.pic svg,.pic img{display:block;width:100%;height:100%;object-fit:cover}
 .pic figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;color:#f2efe9;background:linear-gradient(transparent,rgba(10,16,34,.55))}
 .pic figcaption.caps{color:#f2efe9}
 .c-l{position:absolute;left:0;top:4%}
@@ -100,7 +100,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 
 .plants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,36px)}
 .plant figure{margin:0;aspect-ratio:4/5;overflow:hidden}
-.plant svg{display:block;width:100%;height:100%}
+.plant svg,.plant img{display:block;width:100%;height:100%;object-fit:cover}
 .plant .t{display:flex;gap:14px;align-items:baseline;margin-top:22px;padding-top:16px;border-top:1px solid var(--ink)}
 .plant .t em{font-family:var(--serif);font-style:normal;font-size:20px}
 .plant h3{font-size:20px;font-weight:600;letter-spacing:-.02em}
@@ -243,7 +243,7 @@ footer a:hover{color:var(--paper)}
     <div class="stage">
       <p class="word" aria-hidden="true">NEWDAY</p>
       <figure class="pic">
-        <svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#twill)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg>
+        <img src="https://images.unsplash.com/photo-1773511237767-0e324389922a?fit=crop&w=800&h=1100&q=72&auto=format" alt="" fetchpriority="high">
         <figcaption class="caps tr">Denim · Sewing · Knit</figcaption>
       </figure>
       <div class="c-l caps tr">· Sewing<br>· Denim<br>· Knitwear<br>· OEM / ODM</div>
@@ -408,11 +408,17 @@ ${form}
 
 PAT = {'oxford': 'url(#oxford)', 'twill': 'url(#twill)', 'knit': 'url(#knit)'}
 
+PLANT_IMG = {
+    'oxford': 'https://images.unsplash.com/photo-1630930678172-63343537a00a?fit=crop&w=800&h=1000&q=72&auto=format',
+    'twill': 'https://images.unsplash.com/photo-1531169509526-f8f1fdaa4a67?fit=crop&w=800&h=1000&q=72&auto=format',
+    'knit': 'https://images.unsplash.com/photo-1612685180313-bdfe1d6896cd?fit=crop&w=800&h=1000&q=72&auto=format',
+}
+
 def plants(items):
     out = []
     for i, (pat, name, desc, prod) in enumerate(items, 1):
         out.append(f'''        <article class="plant">
-          <figure><svg aria-hidden="true"><rect width="100%" height="100%" fill="{PAT[pat]}"/><rect width="100%" height="100%" fill="url(#shade)"/></svg></figure>
+          <figure><img src="{PLANT_IMG[pat]}" alt="" loading="lazy" decoding="async"></figure>
           <div class="t"><em>0{i}</em><h3>{name}</h3></div>
           <p>{desc}</p>
           <div class="caps tr">{prod}</div>
