@@ -558,7 +558,7 @@ footer a:hover{color:var(--paper)}
         <label>예상 수량<input id="q-qty" inputmode="numeric" placeholder="예: 1,000장"></label>
         <label class="full">희망 납기<input id="q-due" placeholder="예: 2027년 2월 말"></label>
         <label class="full">요청 사항<textarea id="q-msg" placeholder="사이즈 구성, 색상, 부자재 등을 적어주세요."></textarea></label>
-        <div class="full"><button class="btn" type="submit">메일로 문의하기 <span aria-hidden="true">→</span></button></div>
+        <div class="full"><button class="btn" type="submit">문의 보내기 <span aria-hidden="true">→</span></button></div>
         <p class="msg" id="q-out" hidden></p>
       </form>
     </div>
@@ -584,7 +584,7 @@ footer a:hover{color:var(--paper)}
 {
   const f = document.getElementById('quote');
   const v = id => document.getElementById(id).value.trim();
-  const L = {"need":"회사·브랜드명과 담당자 이름을 입력해 주세요.","subj":"[생산 문의]","sending":"보내는 중입니다…","ok":"문의가 접수되었습니다. 확인 후 연락드리겠습니다.","fail":"전송에 실패했습니다. 다음 주소로 직접 메일을 보내 주세요:","f":["회사·브랜드명","담당자","이메일·연락처","품목","원단·혼용률","예상 수량","희망 납기","요청 사항"]};
+  const L = {"need":"회사·브랜드명과 담당자 이름을 입력해 주세요.","subj":"[생산 문의]","sending":"보내는 중입니다… (최대 20초)","ok":"문의가 접수되었습니다. 확인 후 연락드리겠습니다.","fail":"전송에 실패했습니다. 다음 주소로 직접 메일을 보내 주세요:","f":["회사·브랜드명","담당자","이메일·연락처","품목","원단·혼용률","예상 수량","희망 납기","요청 사항"]};
   const btn = f.querySelector('button[type=submit]');
   f.addEventListener('submit', async e => {
     e.preventDefault();
@@ -598,8 +598,10 @@ footer a:hover{color:var(--paper)}
     if (v('q-phone').includes('@')) data._replyto = v('q-phone');
     btn.disabled = true; out.textContent = L.sending;
     try {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
       const r = await fetch('https://formsubmit.co/ajax/info@newdaytc.com', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
+        method: 'POST', headers: { 'Accept': 'application/json' }, body: new URLSearchParams(data), signal: ctl.signal });
+      clearTimeout(t);
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
       out.textContent = L.ok; f.reset();

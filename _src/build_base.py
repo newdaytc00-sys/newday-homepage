@@ -403,8 +403,10 @@ ${form}
     if (v('q-phone').includes('@')) data._replyto = v('q-phone');
     btn.disabled = true; out.textContent = L.sending;
     try {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
       const r = await fetch('https://formsubmit.co/ajax/info@newdaytc.com', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
+        method: 'POST', headers: { 'Accept': 'application/json' }, body: new URLSearchParams(data), signal: ctl.signal });
+      clearTimeout(t);
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
       out.textContent = L.ok; f.reset();
@@ -550,12 +552,12 @@ ko = dict(
         ('full', '희망 납기', '<input id="q-due" placeholder="예: 2027년 2월 말">'),
         ('full', '요청 사항', '<textarea id="q-msg" placeholder="사이즈 구성, 색상, 부자재 등을 적어주세요."></textarea>'),
     ], ['의류 봉제 (우븐·컷앤소)', '데님', '니트(스웨터)', '기타']),
-    send='메일로 문의하기',
+    send='문의 보내기',
     f_name='㈜뉴데이트레이딩컴퍼니',
     f_info=f'대표 김성진 · 사업자등록번호 419-86-01283<br>{ADDR_KO}<br>대표전화 1600-9593 · info@newdaytc.com',
     f_h1='생산', f_l1=links([('#plants', '의류봉제공장'), ('#plants', '데님공장'), ('#plants', '니트(스웨터)공장')]),
     f_h2='고객', f_l2=links([('#strengths', '강점'), ('#faq', '자주 묻는 질문'), ('#contact', '생산 문의'), ('en.html', 'English')]),
-    jslabels='{"need":"회사·브랜드명과 담당자 이름을 입력해 주세요.","subj":"[생산 문의]","sending":"보내는 중입니다…","ok":"문의가 접수되었습니다. 확인 후 연락드리겠습니다.","fail":"전송에 실패했습니다. 다음 주소로 직접 메일을 보내 주세요:","f":["회사·브랜드명","담당자","이메일·연락처","품목","원단·혼용률","예상 수량","희망 납기","요청 사항"]}',
+    jslabels='{"need":"회사·브랜드명과 담당자 이름을 입력해 주세요.","subj":"[생산 문의]","sending":"보내는 중입니다… (최대 20초)","ok":"문의가 접수되었습니다. 확인 후 연락드리겠습니다.","fail":"전송에 실패했습니다. 다음 주소로 직접 메일을 보내 주세요:","f":["회사·브랜드명","담당자","이메일·연락처","품목","원단·혼용률","예상 수량","희망 납기","요청 사항"]}',
 )
 
 en = dict(
@@ -603,12 +605,12 @@ en = dict(
         ('full', 'Target delivery date', '<input id="q-due" placeholder="e.g. end of February 2027">'),
         ('full', 'Details', '<textarea id="q-msg" placeholder="Size range, colors, trims and other requirements"></textarea>'),
     ], ['Woven / cut-and-sew', 'Denim', 'Knit (sweater)', 'Other']),
-    send='Send by email',
+    send='Send inquiry',
     f_name='Newday Trading Company Co., Ltd.',
     f_info=f'CEO Kim Sungjin · Business Registration No. 419-86-01283<br>{ADDR_EN}<br>info@newdaytc.com',
     f_h1='Factories', f_l1=links([('#plants', 'Garment sewing'), ('#plants', 'Denim'), ('#plants', 'Knit (sweater)')]),
     f_h2='Customers', f_l2=links([('#strengths', 'Why Newday'), ('#faq', 'FAQ'), ('#contact', 'Get a quote'), ('index.html', '한국어')]),
-    jslabels='{"need":"Please enter your company or brand and your name.","subj":"[Production inquiry]","sending":"Sending…","ok":"Thank you. Your inquiry has been received and we will get back to you soon.","fail":"Sending failed. Please email us directly at","f":["Company or brand","Contact name","Email or phone","Product type","Fabric and composition","Estimated quantity","Target delivery date","Details"]}',
+    jslabels='{"need":"Please enter your company or brand and your name.","subj":"[Production inquiry]","sending":"Sending… (up to 20 seconds)","ok":"Thank you. Your inquiry has been received and we will get back to you soon.","fail":"Sending failed. Please email us directly at","f":["Company or brand","Contact name","Email or phone","Product type","Fabric and composition","Estimated quantity","Target delivery date","Details"]}',
 )
 
 ko.update(

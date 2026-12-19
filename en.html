@@ -558,7 +558,7 @@ footer a:hover{color:var(--paper)}
         <label>Estimated quantity<input id="q-qty" inputmode="numeric" placeholder="e.g. 1,000 pcs"></label>
         <label class="full">Target delivery date<input id="q-due" placeholder="e.g. end of February 2027"></label>
         <label class="full">Details<textarea id="q-msg" placeholder="Size range, colors, trims and other requirements"></textarea></label>
-        <div class="full"><button class="btn" type="submit">Send by email <span aria-hidden="true">→</span></button></div>
+        <div class="full"><button class="btn" type="submit">Send inquiry <span aria-hidden="true">→</span></button></div>
         <p class="msg" id="q-out" hidden></p>
       </form>
     </div>
@@ -584,7 +584,7 @@ footer a:hover{color:var(--paper)}
 {
   const f = document.getElementById('quote');
   const v = id => document.getElementById(id).value.trim();
-  const L = {"need":"Please enter your company or brand and your name.","subj":"[Production inquiry]","sending":"Sending…","ok":"Thank you. Your inquiry has been received and we will get back to you soon.","fail":"Sending failed. Please email us directly at","f":["Company or brand","Contact name","Email or phone","Product type","Fabric and composition","Estimated quantity","Target delivery date","Details"]};
+  const L = {"need":"Please enter your company or brand and your name.","subj":"[Production inquiry]","sending":"Sending… (up to 20 seconds)","ok":"Thank you. Your inquiry has been received and we will get back to you soon.","fail":"Sending failed. Please email us directly at","f":["Company or brand","Contact name","Email or phone","Product type","Fabric and composition","Estimated quantity","Target delivery date","Details"]};
   const btn = f.querySelector('button[type=submit]');
   f.addEventListener('submit', async e => {
     e.preventDefault();
@@ -598,8 +598,10 @@ footer a:hover{color:var(--paper)}
     if (v('q-phone').includes('@')) data._replyto = v('q-phone');
     btn.disabled = true; out.textContent = L.sending;
     try {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
       const r = await fetch('https://formsubmit.co/ajax/info@newdaytc.com', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
+        method: 'POST', headers: { 'Accept': 'application/json' }, body: new URLSearchParams(data), signal: ctl.signal });
+      clearTimeout(t);
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
       out.textContent = L.ok; f.reset();
