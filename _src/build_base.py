@@ -15,6 +15,15 @@ PAGE = Template(r'''<!DOCTYPE html>
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${url}">
+<meta property="og:site_name" content="Newday Trading Company">
+<meta property="og:image" content="https://newdaytc.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${url}">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://images.unsplash.com">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"㈜뉴데이트레이딩컴퍼니","alternateName":"Newday Trading Company","url":"https://newdaytc.com/","logo":"https://newdaytc.com/assets/apple-touch-icon.png","email":"info@newdaytc.com","telephone":"+82-1600-9593","foundingDate":"2009","address":{"@type":"PostalAddress","streetAddress":"초월읍 무갑길23번길 41","addressLocality":"광주시","addressRegion":"경기도","addressCountry":"KR"}}</script>
 <link rel="alternate" hreflang="ko" href="https://newdaytc.com/">
 <link rel="alternate" hreflang="en" href="https://newdaytc.com/en.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
