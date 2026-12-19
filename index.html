@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>뉴데이트레이딩컴퍼니 — 의류 OEM·ODM 제조</title>
+<meta name="robots" content="noindex">
+<title>[시안] 뉴데이트레이딩컴퍼니 — 의류 OEM·ODM 제조</title>
 <meta name="description" content="의류봉제공장, 데님공장, 니트(스웨터)공장을 운영하는 OEM·ODM 전문기업 ㈜뉴데이트레이딩컴퍼니">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%231c1c1a%22/%3E%3Ctext x=%2232%22 y=%2247%22 text-anchor=%22middle%22 font-family=%22Georgia,serif%22 font-size=%2244%22 fill=%22%23e4e0d8%22%3EN%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -177,6 +178,57 @@ footer a:hover{color:var(--paper)}
 .chk em{font-family:var(--serif);font-style:normal;font-variation-settings:"opsz" 18;color:#b9b4ab;min-width:24px}
 .maps{display:flex;gap:20px;margin-top:18px;font-size:14px}
 .maps a{color:var(--paper)}
+.ribbon{background:var(--ink);color:var(--bg);text-align:center;font-size:12.5px;padding:8px 16px;letter-spacing:.02em}
+.ex{display:inline-block;margin-left:10px;font-size:10.5px;letter-spacing:.12em;border:1px solid currentColor;padding:1px 7px;border-radius:99px;vertical-align:middle;opacity:.7}
+.clients{padding:clamp(48px,6vw,88px) 0;border-bottom:1px solid var(--line)}
+.clients .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:32px}
+.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.logos div{height:110px;display:grid;place-items:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:#5a564f;text-align:center;line-height:1.05}
+@media(max-width:700px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.spec{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+.spec dt{color:var(--muted)}.spec dd{margin:0;font-weight:600;text-align:right}
+.lead-t{width:100%;border-collapse:collapse;border-top:1px solid var(--ink)}
+.lead-t th,.lead-t td{text-align:left;padding:20px 12px 20px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+.lead-t th{font-weight:600;font-size:16px;width:28%}
+.lead-t td.big{font-family:var(--serif);font-variation-settings:"opsz" 18;font-size:clamp(26px,2.6vw,36px);white-space:nowrap}
+.lead-t td{color:var(--muted)}
+.table-wrap{overflow-x:auto}
+.quality{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 72px}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.badge{border:1px solid var(--ink);padding:22px;display:flex;gap:16px;align-items:center;background:var(--bg)}
+.badge svg{width:52px;height:52px;flex-shrink:0}
+.badge b{display:block;font-size:15px}.badge span{font-size:13px;color:var(--muted)}
+.qc{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.qc li{display:grid;grid-template-columns:64px 1fr auto;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.qc em{font-family:var(--serif);font-style:normal;font-size:22px;font-variation-settings:"opsz" 18}
+.qc b{font-weight:600}.qc p{color:var(--muted);font-size:14px;margin-top:4px}.qc span{font-size:13px;color:var(--muted)}
+@media(max-width:860px){.quality{grid-template-columns:1fr}}
+@media(max-width:520px){.badges{grid-template-columns:1fr}}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(160px,17vw,240px);gap:12px}
+.gallery figure{margin:0;position:relative;background:var(--paper);display:grid;place-items:center;overflow:hidden}
+.gallery figure.w2{grid-column:span 2}.gallery figure.h2{grid-row:span 2}
+.gallery figure.dark{background:#2a2925;color:#e4e0d8}
+.gallery figure.denim{background:#243a6a;color:#e4e0d8}
+.gallery svg{width:58%;max-height:70%;color:inherit}
+.gallery figcaption{position:absolute;left:14px;bottom:12px}
+.gallery .dark figcaption,.gallery .denim figcaption{color:#cfcac0}
+@media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery figure.w2{grid-column:span 2}}
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,36px)}
+.voices blockquote{margin:0;border-top:1px solid var(--ink);padding-top:24px;display:flex;flex-direction:column;gap:22px}
+.voices q{font-size:clamp(17px,1.5vw,20px);line-height:1.6;quotes:"\201C" "\201D"}
+.voices q::before{content:open-quote;font-family:var(--serif);font-size:56px;line-height:0;vertical-align:-.45em;margin-right:4px}
+.voices q::after{content:""}
+.voices cite{font-style:normal;font-size:14px;color:var(--muted)}
+.voices cite b{display:block;color:var(--ink);font-weight:600}
+@media(max-width:860px){.voices{grid-template-columns:1fr}}
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,36px)}
+.news a{text-decoration:none;display:block}
+.news .thumb{aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
+.news .thumb svg{width:100%;height:100%}
+.news time{display:block;margin-top:16px}
+.news h3{font-size:18px;font-weight:600;margin-top:6px;line-height:1.45}
+.news a:hover h3{text-decoration:underline}
+@media(max-width:860px){.news{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -206,6 +258,7 @@ footer a:hover{color:var(--paper)}
   </defs>
 </svg>
 
+<div class="ribbon">디자인 시안입니다 · 거래처, 인증, 설비 수치, 후기, 소식은 모두 예시이며 실제 내용으로 바꿀 예정입니다</div>
 <header>
   <nav class="wrap nav caps" aria-label="주 메뉴">
     <ul>
@@ -246,6 +299,13 @@ footer a:hover{color:var(--paper)}
     </div>
   </section>
 
+  <section class="clients">
+    <div class="wrap">
+      <div class="top"><div class="caps">Trusted by · 함께하는 브랜드<span class="ex">예시</span></div><div class="caps">KR · CN · US · AU</div></div>
+      <div class="logos"><div style="font-family:var(--serif);font-size:24px;letter-spacing:.14em">MAISON<br>LUNE</div><div style="font-weight:800;font-size:26px;letter-spacing:-.05em">northfield</div><div style="font-size:18px;letter-spacing:.32em;font-weight:500">ARC &amp; CO.</div><div style="font-family:var(--serif);font-style:italic;font-size:32px">Halden</div><div style="font-weight:700;font-size:17px;letter-spacing:.08em">SEOUL<br>DENIM LAB</div><div style="font-size:22px;font-weight:300;letter-spacing:.04em">o/s studio</div><div style="font-weight:900;font-size:30px;letter-spacing:.18em">KOAST</div><div style="font-family:var(--serif);font-size:26px;letter-spacing:.02em">Blue Wren</div></div>
+    </div>
+  </section>
+
   <section class="manifesto" aria-labelledby="man-h">
     <div class="wrap">
       <div class="caps tr">Our approach</div>
@@ -265,18 +325,21 @@ footer a:hover{color:var(--paper)}
           <div class="t"><em>01</em><h3>의류봉제공장</h3></div>
           <p>셔츠, 블라우스, 원피스, 아우터 같은 우븐·컷앤소 의류를 봉제합니다.</p>
           <div class="caps tr">Woven · Cut &amp; sew</div>
+          <dl class="spec"><dt>생산 라인</dt><dd>8개 라인</dd><dt>재봉 설비</dt><dd>160대</dd><dt>월 생산</dt><dd>12만 장</dd><dt>최소 수량</dt><dd>스타일당 300장</dd></dl>
         </article>
         <article class="plant">
           <figure><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#twill)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg></figure>
           <div class="t"><em>02</em><h3>데님공장</h3></div>
           <p>청바지, 데님 재킷, 스커트 등 데님 의류를 봉제하고 가공합니다.</p>
           <div class="caps tr">Denim pants · Outerwear</div>
+          <dl class="spec"><dt>생산 라인</dt><dd>5개 라인</dd><dt>워싱</dt><dd>스톤 · 효소 · 레이저</dd><dt>월 생산</dt><dd>10만 장</dd><dt>최소 수량</dt><dd>스타일당 500장</dd></dl>
         </article>
         <article class="plant">
           <figure><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#knit)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg></figure>
           <div class="t"><em>03</em><h3>니트(스웨터)공장</h3></div>
           <p>스웨터, 가디건 등 니트웨어를 편직부터 마무리까지 생산합니다.</p>
           <div class="caps tr">Sweaters · Cardigans</div>
+          <dl class="spec"><dt>편직기</dt><dd>48대 (Shima Seiki · Stoll)</dd><dt>게이지</dt><dd>3G – 12G</dd><dt>월 생산</dt><dd>8만 장</dd><dt>최소 수량</dt><dd>스타일당 200장</dd></dl>
         </article>
       </div>
     </div>
@@ -318,6 +381,62 @@ footer a:hover{color:var(--paper)}
     </div>
   </section>
 
+  <section class="sec" id="leadtime">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="no caps">Lead time · 주문 일정<span class="ex">예시</span></div><h2>첫 문의부터 출고까지,<br>일정을 먼저 약속합니다</h2></div>
+        <p>일정은 품목과 수량에 따라 달라집니다. 아래는 일반적인 기준입니다.</p>
+      </div>
+      <div class="table-wrap"><table class="lead-t">
+        <tr><th>견적 회신</th><td class="big">24시간</td><td>작업지시서 접수 후 영업일 기준</td></tr>
+        <tr><th>1차 샘플</th><td class="big">7–10일</td><td>패턴 제작과 원단 확인 포함</td></tr>
+        <tr><th>수정 샘플</th><td class="big">5–7일</td><td>피드백 반영 후 재제작</td></tr>
+        <tr><th>본생산</th><td class="big">4–6주</td><td>샘플 확정과 원단 입고 이후</td></tr>
+        <tr><th>리오더</th><td class="big">3–4주</td><td>기존 패턴과 사양 그대로 재생산</td></tr>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="sec paper" id="quality">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="no caps">Quality · 품질 관리<span class="ex">예시</span></div><h2>세 번 검사하고<br>한 번 내보냅니다</h2></div>
+        <p>봉제 중간, 완성 후, 출고 전 세 단계로 검품하고 결과를 리포트로 공유합니다.</p>
+      </div>
+      <div class="quality">
+        <div class="badges">
+          <div class="badge"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="26" cy="26" r="18" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 2"/><text x="26" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="currentColor">ISO</text></svg><div><b>ISO 9001</b><span>품질경영시스템</span></div></div>
+          <div class="badge"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="26" cy="26" r="18" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 2"/><text x="26" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="currentColor">OEKO</text></svg><div><b>OEKO-TEX® 100</b><span>유해물질 안전 인증 원단 사용</span></div></div>
+          <div class="badge"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="26" cy="26" r="18" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 2"/><text x="26" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="currentColor">BSCI</text></svg><div><b>amfori BSCI</b><span>사회적 책임 감사</span></div></div>
+          <div class="badge"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="26" cy="26" r="18" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 2"/><text x="26" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="currentColor">AQL</text></svg><div><b>AQL 2.5</b><span>출고 검품 기준</span></div></div>
+        </div>
+        <ol class="qc">
+          <li><em>01</em><div><b>인라인 검사</b><p>봉제 공정 중 라인별로 치수와 봉제 상태를 확인합니다.</p></div><span>공정 중</span></li>
+          <li><em>02</em><div><b>완성품 검사</b><p>전 수량의 외관, 치수, 부자재를 검사합니다.</p></div><span>완성 후</span></li>
+          <li><em>03</em><div><b>출고 검품</b><p>AQL 기준으로 샘플링해 최종 확인 후 리포트를 보냅니다.</p></div><span>출고 전</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="inside">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="no caps">Inside the factory · 공장 안<span class="ex">예시</span></div><h2>옷이 만들어지는<br>자리를 공개합니다</h2></div>
+        <p>사진이 준비되면 이 자리에 실제 공장 모습이 들어갑니다.</p>
+      </div>
+      <div class="gallery">
+        <figure class="w2 h2 dark"><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M18 98H142V108H18Z"/><path d="M30 98V44Q30 30 44 30H118Q132 30 132 44V60H112V50H54V98"/><path d="M118 60V82M114 82H122M118 82V90"/><circle cx="132" cy="48" r="10"/><path d="M60 98V70H100V98"/><path d="M70 30V20H82V30"/></g></svg><figcaption class="caps tr">Sewing line · 봉제 라인</figcaption></figure>
+        <figure><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M30 30H56M30 100H56M34 30V100M52 30V100"/><path d="M34 44H52M34 54H52M34 64H52M34 74H52M34 84H52"/><path d="M68 40H94M68 100H94M72 40V100M90 40V100"/><path d="M72 52H90M72 62H90M72 72H90M72 82H90"/><path d="M106 22H132M106 100H132M110 22V100M128 22V100"/><path d="M110 36H128M110 46H128M110 56H128M110 66H128M110 76H128M110 86H128"/><path d="M128 60Q150 70 140 104" stroke-dasharray="3 3"/></g></svg><figcaption class="caps tr">Thread room</figcaption></figure>
+        <figure class="denim"><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="28" y="76" width="104" height="18" rx="3"/><rect x="34" y="58" width="96" height="18" rx="3"/><rect x="26" y="40" width="102" height="18" rx="3"/><rect x="32" y="22" width="96" height="18" rx="3"/><path d="M34 85H126M40 67H124M32 49H122M38 31H122" stroke-dasharray="3 3" stroke-width="1.1"/></g></svg><figcaption class="caps tr">Denim</figcaption></figure>
+        <figure><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="62" cy="60" r="34"/><circle cx="62" cy="60" r="12"/><path d="M62 94H142V80H72"/><path d="M80 94V88M88 94V86M96 94V88M104 94V86M112 94V88M120 94V86M128 94V88M136 94V86"/></g></svg><figcaption class="caps tr">Pattern &amp; sample</figcaption></figure>
+        <figure><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M18 56H78V104H18Z"/><path d="M18 56 30 44H90L78 56M90 44V92L78 104"/><path d="M48 56V70"/><path d="M84 66H142V104H84Z"/><path d="M84 66 96 54H154L142 66M154 54V92L142 104"/><path d="M113 66V80"/></g></svg><figcaption class="caps tr">Packing</figcaption></figure>
+        <figure class="w2"><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M14 70H146V82H14Z"/><path d="M22 70V62M30 70V62M38 70V62M46 70V62M54 70V62M62 70V62M70 70V62M78 70V62M86 70V62M94 70V62M102 70V62M110 70V62M118 70V62M126 70V62M134 70V62"/><path d="M56 30H104V56H56Z"/><path d="M64 30V20H96V30M80 56V62"/><path d="M24 82V104M136 82V104M18 104H142"/></g></svg><figcaption class="caps tr">Knitting · 편직</figcaption></figure>
+        <figure class="w2 dark"><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="28" y="76" width="104" height="18" rx="3"/><rect x="34" y="58" width="96" height="18" rx="3"/><rect x="26" y="40" width="102" height="18" rx="3"/><rect x="32" y="22" width="96" height="18" rx="3"/><path d="M34 85H126M40 67H124M32 49H122M38 31H122" stroke-dasharray="3 3" stroke-width="1.1"/></g></svg><figcaption class="caps tr">Finishing · 마무리</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="strengths">
     <div class="wrap">
       <div class="sh">
@@ -333,7 +452,21 @@ footer a:hover{color:var(--paper)}
     </div>
   </section>
 
-  <section class="sec paper" id="market">
+  <section class="sec paper" id="voices">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="no caps">Voices · 고객의 이야기<span class="ex">예시</span></div><h2>다시 찾는 브랜드가<br>가장 큰 증명입니다</h2></div>
+        <p>거래 브랜드 담당자들이 남긴 이야기입니다.</p>
+      </div>
+      <div class="voices">
+        <blockquote><q>샘플 피드백이 하루 만에 돌아와서 시즌 일정을 지킬 수 있었습니다. 데님 워싱 톤도 처음 요청한 그대로 나왔어요.</q><cite><b>호주 캐주얼 브랜드</b>프로덕션 매니저</cite></blockquote>
+        <blockquote><q>Small first run, no drama. They walked us through every fabric decision and the knitwear came out exactly to spec.</q><cite><b>US knitwear label</b>Founder</cite></blockquote>
+        <blockquote><q>처음 브랜드를 시작할 때 소량으로 받아줘서 고마웠습니다. 지금은 매 시즌 리오더를 맡기고 있습니다.</q><cite><b>국내 여성복 브랜드</b>대표</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="market">
     <div class="wrap">
       <div class="sh">
         <div><div class="no caps"><b>05</b>Markets · 거래 국가</div><h2>국내외 10여 개<br>브랜드와 거래합니다</h2></div>
@@ -345,6 +478,20 @@ footer a:hover{color:var(--paper)}
         <li><b>USA</b><span class="caps">미국</span></li>
         <li><b>Australia</b><span class="caps">호주</span></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="sec paper" id="news">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="no caps">News · 소식<span class="ex">예시</span></div><h2>뉴데이트레이딩의<br>최근 소식</h2></div>
+        <p>설비, 인증, 공장 방문 소식을 전합니다.</p>
+      </div>
+      <div class="news">
+        <a href="#news"><div class="thumb" style="background:#9b968c"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#knit)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg></div><time class="caps">2026. 11</time><h3>니트공장 편직기 12대 증설, 월 생산 8만 장 체제로</h3></a>
+        <a href="#news"><div class="thumb" style="background:#243a6a"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#twill)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg></div><time class="caps">2026. 09</time><h3>데님공장 레이저 워싱 설비 도입, 친환경 가공 확대</h3></a>
+        <a href="#news"><div class="thumb" style="background:#d3d6dc"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#oxford)"/><rect width="100%" height="100%" fill="url(#shade)"/></svg></div><time class="caps">2026. 06</time><h3>호주·미국 바이어 공장 방문, 2027 S/S 생산 협의</h3></a>
+      </div>
     </div>
   </section>
 
