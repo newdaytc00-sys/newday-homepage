@@ -549,6 +549,7 @@ footer a:hover{color:var(--paper)}
         </div>
       </div>
       <form id="quote" novalidate>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <label>Company or brand<input id="q-company" autocomplete="organization" placeholder="Company or brand name"></label>
         <label>Contact name<input id="q-name" autocomplete="name" placeholder="Your name"></label>
         <label>Email or phone<input id="q-phone" autocomplete="email" placeholder="you@company.com"></label>
@@ -583,17 +584,33 @@ footer a:hover{color:var(--paper)}
 {
   const f = document.getElementById('quote');
   const v = id => document.getElementById(id).value.trim();
-  const L = {"need":"Please enter your company or brand and your name.","subj":"[Production inquiry]","done":"Your email app should open with this inquiry. If it does not, please email info@newdaytc.com directly.","f":["Company or brand","Contact name","Email or phone","Product type","Fabric and composition","Estimated quantity","Target delivery date","Details"]};
-  f.addEventListener('submit', e => {
+  const L = {"need":"Please enter your company or brand and your name.","subj":"[Production inquiry]","sending":"Sending…","ok":"Thank you. Your inquiry has been received and we will get back to you soon.","fail":"Sending failed. Please email us directly at","f":["Company or brand","Contact name","Email or phone","Product type","Fabric and composition","Estimated quantity","Target delivery date","Details"]};
+  const btn = f.querySelector('button[type=submit]');
+  f.addEventListener('submit', async e => {
     e.preventDefault();
     const out = document.getElementById('q-out');
     out.hidden = false;
+    if (f.elements._honey && f.elements._honey.value) return;
     if (!v('q-company') || !v('q-name')) { out.textContent = L.need; return; }
-    const ids = ['q-company','q-name','q-phone','q-type','q-mat','q-qty','q-due'];
-    const body = ids.map((id, i) => L.f[i] + ': ' + v(id)).concat(['', L.f[7] + ':', v('q-msg')]).join('\n');
-    const href = 'mailto:info@newdaytc.com?subject=' + encodeURIComponent(L.subj + ' ' + v('q-company')) + '&body=' + encodeURIComponent(body);
-    out.textContent = L.done;
-    location.href = href;
+    const ids = ['q-company','q-name','q-phone','q-type','q-mat','q-qty','q-due','q-msg'];
+    const data = { _subject: L.subj + ' ' + v('q-company'), _template: 'table' };
+    ids.forEach((id, i) => { data[L.f[i]] = v(id); });
+    if (v('q-phone').includes('@')) data._replyto = v('q-phone');
+    btn.disabled = true; out.textContent = L.sending;
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/info@newdaytc.com', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      out.textContent = L.ok; f.reset();
+    } catch (err) {
+      const body = ids.map((id, i) => L.f[i] + ': ' + v(id)).join('\n');
+      out.innerHTML = '';
+      const a = document.createElement('a');
+      a.href = 'mailto:info@newdaytc.com?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
+      a.textContent = 'info@newdaytc.com';
+      out.append(L.fail + ' ', a);
+    } finally { btn.disabled = false; }
   });
 }
 </script>

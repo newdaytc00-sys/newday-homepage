@@ -361,6 +361,7 @@ ${chk}
         </div>
       </div>
       <form id="quote" novalidate>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 ${form}
         <div class="full"><button class="btn" type="submit">${send} <span aria-hidden="true">→</span></button></div>
         <p class="msg" id="q-out" hidden></p>
@@ -389,16 +390,32 @@ ${form}
   const f = document.getElementById('quote');
   const v = id => document.getElementById(id).value.trim();
   const L = ${jslabels};
-  f.addEventListener('submit', e => {
+  const btn = f.querySelector('button[type=submit]');
+  f.addEventListener('submit', async e => {
     e.preventDefault();
     const out = document.getElementById('q-out');
     out.hidden = false;
+    if (f.elements._honey && f.elements._honey.value) return;
     if (!v('q-company') || !v('q-name')) { out.textContent = L.need; return; }
-    const ids = ['q-company','q-name','q-phone','q-type','q-mat','q-qty','q-due'];
-    const body = ids.map((id, i) => L.f[i] + ': ' + v(id)).concat(['', L.f[7] + ':', v('q-msg')]).join('\n');
-    const href = 'mailto:info@newdaytc.com?subject=' + encodeURIComponent(L.subj + ' ' + v('q-company')) + '&body=' + encodeURIComponent(body);
-    out.textContent = L.done;
-    location.href = href;
+    const ids = ['q-company','q-name','q-phone','q-type','q-mat','q-qty','q-due','q-msg'];
+    const data = { _subject: L.subj + ' ' + v('q-company'), _template: 'table' };
+    ids.forEach((id, i) => { data[L.f[i]] = v(id); });
+    if (v('q-phone').includes('@')) data._replyto = v('q-phone');
+    btn.disabled = true; out.textContent = L.sending;
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/info@newdaytc.com', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      out.textContent = L.ok; f.reset();
+    } catch (err) {
+      const body = ids.map((id, i) => L.f[i] + ': ' + v(id)).join('\n');
+      out.innerHTML = '';
+      const a = document.createElement('a');
+      a.href = 'mailto:info@newdaytc.com?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
+      a.textContent = 'info@newdaytc.com';
+      out.append(L.fail + ' ', a);
+    } finally { btn.disabled = false; }
   });
 }
 </script>
@@ -526,7 +543,7 @@ ko = dict(
     form=form([
         ('', '회사·브랜드명', '<input id="q-company" autocomplete="organization" placeholder="회사 또는 브랜드 이름">'),
         ('', '담당자', '<input id="q-name" autocomplete="name" placeholder="이름">'),
-        ('', '연락처', '<input id="q-phone" type="tel" autocomplete="tel" placeholder="010-0000-0000">'),
+        ('', '이메일 또는 연락처', '<input id="q-phone" type="text" autocomplete="email" placeholder="name@brand.com">'),
         ('', '품목', '<select id="q-type">__TYPES__</select>'),
         ('', '원단·혼용률', '<input id="q-mat" placeholder="예: 면 100%">'),
         ('', '예상 수량', '<input id="q-qty" inputmode="numeric" placeholder="예: 1,000장">'),
@@ -538,7 +555,7 @@ ko = dict(
     f_info=f'대표 김성진 · 사업자등록번호 419-86-01283<br>{ADDR_KO}<br>대표전화 1600-9593 · info@newdaytc.com',
     f_h1='생산', f_l1=links([('#plants', '의류봉제공장'), ('#plants', '데님공장'), ('#plants', '니트(스웨터)공장')]),
     f_h2='고객', f_l2=links([('#strengths', '강점'), ('#faq', '자주 묻는 질문'), ('#contact', '생산 문의'), ('en.html', 'English')]),
-    jslabels='{"need":"회사·브랜드명과 담당자 이름을 입력해 주세요.","subj":"[생산 문의]","done":"메일 프로그램이 열리면 내용을 확인하고 보내 주세요. 열리지 않으면 info@newdaytc.com 으로 직접 보내 주세요.","f":["회사·브랜드명","담당자","연락처","품목","원단·혼용률","예상 수량","희망 납기","요청 사항"]}',
+    jslabels='{"need":"회사·브랜드명과 담당자 이름을 입력해 주세요.","subj":"[생산 문의]","sending":"보내는 중입니다…","ok":"문의가 접수되었습니다. 확인 후 연락드리겠습니다.","fail":"전송에 실패했습니다. 다음 주소로 직접 메일을 보내 주세요:","f":["회사·브랜드명","담당자","이메일·연락처","품목","원단·혼용률","예상 수량","희망 납기","요청 사항"]}',
 )
 
 en = dict(
@@ -591,7 +608,7 @@ en = dict(
     f_info=f'CEO Kim Sungjin · Business Registration No. 419-86-01283<br>{ADDR_EN}<br>info@newdaytc.com',
     f_h1='Factories', f_l1=links([('#plants', 'Garment sewing'), ('#plants', 'Denim'), ('#plants', 'Knit (sweater)')]),
     f_h2='Customers', f_l2=links([('#strengths', 'Why Newday'), ('#faq', 'FAQ'), ('#contact', 'Get a quote'), ('index.html', '한국어')]),
-    jslabels='{"need":"Please enter your company or brand and your name.","subj":"[Production inquiry]","done":"Your email app should open with this inquiry. If it does not, please email info@newdaytc.com directly.","f":["Company or brand","Contact name","Email or phone","Product type","Fabric and composition","Estimated quantity","Target delivery date","Details"]}',
+    jslabels='{"need":"Please enter your company or brand and your name.","subj":"[Production inquiry]","sending":"Sending…","ok":"Thank you. Your inquiry has been received and we will get back to you soon.","fail":"Sending failed. Please email us directly at","f":["Company or brand","Contact name","Email or phone","Product type","Fabric and composition","Estimated quantity","Target delivery date","Details"]}',
 )
 
 ko.update(
