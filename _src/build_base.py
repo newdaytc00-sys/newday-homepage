@@ -430,6 +430,16 @@ ${form}
 <button class="totop" type="button" aria-label="${totop}" title="${totop}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>
 {
+  const tour = document.querySelector('.tour');
+  if (tour && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let started = false;
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) tour.pause();
+      else if (!started) { started = true; tour.play().catch(() => {}); }
+    }, { threshold: .4 }).observe(tour);
+  }
+}
+{
   const tt = document.querySelector('.totop');
   const onScroll = () => tt.classList.toggle('show', scrollY > 600);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();

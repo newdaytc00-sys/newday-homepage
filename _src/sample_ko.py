@@ -36,6 +36,8 @@ CSS = r'''
 .qc b{font-weight:600}.qc p{color:var(--muted);font-size:14px;margin-top:4px}.qc span{font-size:13px;color:var(--muted)}
 @media(max-width:860px){.quality{grid-template-columns:1fr}}
 @media(max-width:520px){.badges{grid-template-columns:1fr}}
+.tour{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#1b1a18}
+.tour-note{margin:28px 0 12px;font-size:13px;opacity:.7}
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(160px,17vw,240px);gap:12px}
 .gallery figure{margin:0;position:relative;background:var(--paper);display:grid;place-items:center;overflow:hidden}
 .gallery figure.w2{grid-column:span 2}.gallery figure.h2{grid-row:span 2}
@@ -170,7 +172,9 @@ QUALITY = f'''  <section class="sec paper" id="quality">
 '''
 GALLERY = f'''  <section class="sec" id="inside">
     <div class="wrap">
-{sh('Inside the factory · 공장 안', '옷이 만들어지는<br>자리를 공개합니다', '사진이 준비되면 이 자리에 실제 공장 모습이 들어갑니다.')}
+{sh('Inside the factory · 공장 안', '옷이 만들어지는<br>자리를 공개합니다', '디자인과 패턴부터 재단, 봉제, 다림질, 포장, 출고까지 33초 영상으로 보여드립니다.').replace('<span class="ex">예시</span>', "")}
+      <video class="tour" src="assets/factory.mp4" poster="assets/factory-poster.jpg" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="공장 소개 영상"></video>
+      <p class="tour-note">아래 사진은 이해를 돕기 위한 예시입니다.</p>
       <div class="gallery">
         <figure class="w2 h2">{img('1589793463357-5fb813435467', 1000, 900)}<figcaption class="caps tr">Sewing line · 봉제 라인</figcaption></figure>
         <figure>{img('1692972622641-fe6bf95aaca7', 600, 500)}<figcaption class="caps tr">Thread room</figcaption></figure>

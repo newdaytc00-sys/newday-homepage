@@ -36,6 +36,8 @@ CSS = r'''
 .qc b{font-weight:600}.qc p{color:var(--muted);font-size:14px;margin-top:4px}.qc span{font-size:13px;color:var(--muted)}
 @media(max-width:860px){.quality{grid-template-columns:1fr}}
 @media(max-width:520px){.badges{grid-template-columns:1fr}}
+.tour{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#1b1a18}
+.tour-note{margin:28px 0 12px;font-size:13px;opacity:.7}
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(160px,17vw,240px);gap:12px}
 .gallery figure{margin:0;position:relative;background:var(--paper);display:grid;place-items:center;overflow:hidden}
 .gallery figure.w2{grid-column:span 2}.gallery figure.h2{grid-row:span 2}
@@ -170,7 +172,9 @@ QUALITY = f'''  <section class="sec paper" id="quality">
 '''
 GALLERY = f'''  <section class="sec" id="inside">
     <div class="wrap">
-{sh('Inside the factory', 'See where<br>your clothes are made', 'Real factory photos will go here once they are ready.')}
+{sh('Inside the factory', 'See where<br>your clothes are made', 'From design and pattern to cutting, sewing, pressing, packing and dispatch, in 33 seconds.').replace('<span class="ex">Sample</span>', "")}
+      <video class="tour" src="assets/factory.mp4" poster="assets/factory-poster.jpg" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="Factory tour video"></video>
+      <p class="tour-note">The photos below are sample images.</p>
       <div class="gallery">
         <figure class="w2 h2">{img('1589793463357-5fb813435467', 1000, 900)}<figcaption class="caps tr">Sewing line</figcaption></figure>
         <figure>{img('1692972622641-fe6bf95aaca7', 600, 500)}<figcaption class="caps tr">Thread room</figcaption></figure>
