@@ -12,3 +12,5 @@ GitHub Pages는 `_`로 시작하는 폴더를 공개하지 않으므로 이 폴�
     python _src/build.py
 
 이전 디자인은 `v1/`에 보관되어 있습니다.
+
+아이콘(2026-12-23, 대표님 「A안 그림형」): 탭·홈 화면 아이콘은 `assets/icon.svg`, `icon-180/192/512/maskable.png`, `manifest.webmanifest`. `assets/apple-touch-icon.png`(N)는 검색엔진에 알려 주는 회사 로고로만 씁니다.
